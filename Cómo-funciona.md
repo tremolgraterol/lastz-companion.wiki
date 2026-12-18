@@ -33,9 +33,15 @@ print('LZB|'..nonce..'|'..ok..'|'..ret)
   de cada frame — `File.Exists` a 60fps causaba micro-tirones.
 - **Nonce por comando**: cada respuesta va prefijada `N<id>|ok|ret`. Python
   descarta lo que no coincida — los resultados tardíos no corrompen nada.
-- **Auto-recuperación**: el juego resetea su env de Lua en relogins → el
-  listener muere → timeout → `reattach()` + reinstall + reintento. Pierde
-  ~20s, no muere.
+- **Auto-recuperación con cooldown**: el juego resetea su env de Lua en
+  relogins → el listener muere. En timeout: 1) reintenta el mismo comando
+  30s (la mayoría de timeouts son juego ocupado, no listener muerto),
+  2) solo si sigue muerto → `reattach()` con cooldown de 60s — la ráfaga
+  de attach/detach de Frida desestabilizaba el proceso.
+- **Hook de salida nativo**: el interceptor de `Debug.Log` lee el
+  `Il2CppString` en memoria directa (klass check + offset) — antes llamaba
+  al `ToString()` managed por cada log del juego y eso crasheaba
+  `UnityPlayer.dll` bajo carga (0xc0000005).
 
 ## Limitaciones y trampas (documentadas)
 

@@ -10,6 +10,7 @@
 - [[Cómo funciona]]
 - [[API interna]]
 - [[El comando do]]
+- [[Chatbot]]
 - [[Observador de presencia]]
 - [[Ranking y baremo]]
 

@@ -12,7 +12,7 @@ python -u lastz_agent.py <comando>
 | Comando | Qué hace |
 |---------|----------|
 | `daily` | Rutina diaria completa (9 pasos): donaciones → ayudas → correo → quests → actividad+regalos → VIP+pase+PVE → radar → recolección → cierre de popups |
-| `watch [seg] [--auto\|--nochat]` | Daemon: cada ciclo ayudas+radar+correo+regalos+popups; cada 15s lee chats y sugiere respuestas (`--auto` responde solo, `--nochat` sin chats) |
+| `watch [seg] [--auto\|--nochat]` | Daemon: cada ciclo ayudas+radar+correo+regalos+popups; cada 15s lee chats y sugiere respuestas (`--auto` responde solo con cooldown 2min/sala + briefing VS diario, `--nochat` sin chats). Ver [[Chatbot]] |
 | `status` | Estado rápido: donaciones restantes, correos, tech recomendada |
 
 ## Acciones sueltas

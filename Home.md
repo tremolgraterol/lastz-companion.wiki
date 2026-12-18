@@ -19,6 +19,7 @@ sin clics, sin macros, sin OCR.
 | [[Cómo funciona]] | Arquitectura del transporte Python ↔ Lua ↔ Frida |
 | [[API interna]] | La superficie Lua verificada del juego (`game_api.md`) |
 | [[El comando do]] | Lenguaje natural → Lua: cómo el LLM ejecuta tareas |
+| [[Chatbot]] | Conocimiento del juego, neutralidad, briefing diario del VS |
 | [[Observador de presencia]] | Quién se conecta y cuándo — mapa horario |
 | [[Ranking y baremo]] | Métricas sin OCR + scoring semanal de cargos |
 

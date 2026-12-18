@@ -1,1 +1,38 @@
-Welcome to the lastz-companion wiki!
+# lastz-companion — Wiki
+
+Tu copiloto para **Last Z: Survival Shooter**: bot de rutinas, herramientas de
+gestión de alianza y chatbot con LLM local. Todo por inyección Lua en vivo —
+sin clics, sin macros, sin OCR.
+
+## Empezar
+
+| Página | Qué encontrarás |
+|--------|-----------------|
+| [[Instalación]] | `install.bat` de doble click, requisitos, problemas comunes |
+| [[Comandos]] | Referencia completa de todos los comandos del CLI |
+| [[FAQ]] | Preguntas frecuentes (¿banea? ¿por qué no dispara?) |
+
+## En profundidad
+
+| Página | Qué encontrarás |
+|--------|-----------------|
+| [[Cómo funciona]] | Arquitectura del transporte Python ↔ Lua ↔ Frida |
+| [[API interna]] | La superficie Lua verificada del juego (`game_api.md`) |
+| [[El comando do]] | Lenguaje natural → Lua: cómo el LLM ejecuta tareas |
+| [[Observador de presencia]] | Quién se conecta y cuándo — mapa horario |
+| [[Ranking y baremo]] | Métricas sin OCR + scoring semanal de cargos |
+
+## Para contribuir
+
+- [[Roadmap]] — features pendientes y cómo proponer nuevas
+- [[API interna]] — donde documentar lo que verifiques en vivo
+
+## Enlaces
+
+- [Repositorio](https://github.com/tremolgraterol/lastz-companion)
+- [README en inglés](https://github.com/tremolgraterol/lastz-companion/blob/main/README.md)
+- [README en español](https://github.com/tremolgraterol/lastz-companion/blob/main/README.es.md)
+
+> ⚠️ Automatizar un juego online puede violar sus Términos de Servicio.
+> Este proyecto existe para **mantener a la comunidad activa y conectada** —
+> úsalo bajo tu responsabilidad.

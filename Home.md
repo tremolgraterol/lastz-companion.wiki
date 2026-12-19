@@ -34,6 +34,12 @@ sin clics, sin macros, sin OCR.
 - [README en inglés](https://github.com/tremolgraterol/lastz-companion/blob/main/README.md)
 - [README en español](https://github.com/tremolgraterol/lastz-companion/blob/main/README.es.md)
 
+### Del juego
+
+- [Sitio oficial de Last Z](https://last-z.com/#/es/home)
+- [Descarga del instalador (PC)](https://bucket.last-z.com/LastZ_Setup_70.exe)
+- [Guías de referencia (lastzguides.com)](https://lastzguides.com)
+
 > ⚠️ Automatizar un juego online puede violar sus Términos de Servicio.
 > Este proyecto existe para **mantener a la comunidad activa y conectada** —
 > úsalo bajo tu responsabilidad.

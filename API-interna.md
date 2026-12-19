@@ -56,6 +56,22 @@ pcall(SFSNetwork.SendMessage,                  -- actuar
 
 ⚠️ La cola Hospital tiene **`uuid` y `funcUuid` distintos** — los mensajes usan `uuid`.
 
+### Push entrantes (server → cliente)
+
+El dispatcher es `SFSNetwork.HandleMessage` → `*Message.HandleMessage` →
+método del manager. Hooks instalados en `QueueDataManager` (los usan los
+ciclos del watch):
+
+| Push | Handler manager | Uso del bot |
+|------|-----------------|-------------|
+| `push.queue.update` | `QueueFinishHandle` | Cola terminó → `queue.finish` + `hospital.cure` al instante |
+| `push.queue.add` | `UpdateQueueData` | Cola nueva → `SendCallHelp` (ayuda al instante) |
+| `push.queue.del` | `DeleteQueueByUuid` | Cola eliminada (tras cobro) |
+| `push.al.help.new` / `.update.batch` | `AllianceHelpDataManager` | Solicitudes de ayuda de aliados |
+| `push.building.info`, `push.item.add`, `user.res.syn.new.batch` | varios | Sync de edificios/items/recursos |
+
+Reacción por eventos ~0s, sin polling; detalle en `game_api.md` §6.4 y §11.
+
 ⚠️ `AlHelpAll` **no funciona sin tarjeta mensual** — es el auto-help premium.
 El mecanismo manual es `AllianceRenderHelp` por cada `helpId`.
 

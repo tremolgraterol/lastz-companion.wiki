@@ -10,10 +10,13 @@ python -u lastz_agent.py heal     # también solo: fuerza el ciclo ahora
 
 ## El ciclo que ejecuta
 
+Disparado por **eventos** (hooks en los handlers de push — reacción ~0s),
+con un barrido de respaldo cada 60s:
+
 ```
-cola terminada (IsEnd)?  → queue.finish {uuid}        (cobra las tropas curadas)
-ejércitos con heal == 0  → hospital.cure {arr, gold=0} (encola el siguiente lote)
-cola nueva               → al.call.help uuid,1,3,'1;0' (pide ayuda de alianza)
+push.queue.update (cola terminó) → queue.finish {uuid}        (cobra las tropas)
+                                 → hospital.cure {arr, gold=0} (encola el lote)
+push.queue.add    (cola nueva)   → SendCallHelp(uuid,1,itemId) (pide ayuda)
 ```
 
 - **Lotes por ejército**: `{107207=100, 107107=32, 107007=42}` — replican la
@@ -23,6 +26,10 @@ cola nueva               → al.call.help uuid,1,3,'1;0' (pide ayuda de alianza)
   nuevo (cubre lotes encolados a mano).
 - Los items de aceleración (`queue.ccd.m.new`) **no se usan** — la cola corre
   su tiempo natural. Eso es una decisión deliberada: no gasta tus items.
+- **Dedup por uuid**: la cola sigue `IsEnd`/`isHelped=0` hasta que el server
+  procesa — los sets `_G.__fin_sent`/`__help_sent` evitan reenviar en cada push.
+- Caso límite: colas ya terminadas **antes del login** no emiten push — las
+  cubre el barrido de respaldo.
 
 ## Estado que lee
 
@@ -61,7 +68,8 @@ La técnica quedó documentada y reusable — ver [[API interna]] § sniffer.
 
 ## Notas
 
-- Corre dentro del ciclo del `watch` (~45s) — con `auto_bot` es totalmente
-  autónomo: el hospital nunca queda idle mientras haya heridos.
+- El ciclo lo disparan **hooks de eventos** (reacción <1s) instalados por el
+  `watch` al arrancar — con `auto_bot` es totalmente autónomo: el hospital
+  nunca queda idle mientras haya heridos. Respaldo: barrido cada 60s.
 - Si cambias de ritmo (lotes más grandes/pequeños), edita `LUA_HEAL` en
   `bot/lastz_agent.py` — el mapa `batch` define los tamaños por `armyId`.

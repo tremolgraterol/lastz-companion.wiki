@@ -26,6 +26,9 @@ pcall(SFSNetwork.SendMessage,                  -- actuar
 | `MailFacade` / `MailDataManager` | Correo V4 por grupos (`_rewardManager`, `_groupManager`) |
 | `AllianceGiftDataManager` | `giftNum`, `giftInfoList` |
 | `AllianceMemberDataManager` | `allianceMembers`, `donaterRankList`, `r4orR5List` |
+| `AllianceShopDataManager` | `accPoint` (tu moneda de tienda — sube por regalos, no por ayudar/donar), `alliancePoint` (pool), `allianceBagList` |
+| `HospitalManager` | `IsHaveInjuredSolider()`, `GetHospitalCount()/MaxCount`, `allHospital` {armyId→{dead=espera, heal=en cura}}, `helpNum` |
+| `QueueDataManager` | `GetQueueByType(NewQueueType.Hospital)` → `uuid` (!), `funcUuid`, `isHelped`, `IsEnd()`, `startTime`, `endTime` |
 | `BuildManager` | `UseNewResBatchCollect()` — recolección de burbujas |
 | `ChatInterface` / `ChatManager2` | Leer salas, enviar mensajes, roomIds |
 | `VIPManager`, `DailyTaskManager`, `TaskManager` | Claims diarios |
@@ -41,6 +44,17 @@ pcall(SFSNetwork.SendMessage,                  -- actuar
 | `DailyAllianceDonaterRank` / `WeekAllianceDonaterRank` | Pide ranking de contribución → aterriza en `donaterRankList` |
 | `MailGetMutiV4` + `0,50,'0'` | Refresca lista de correo |
 | `DailyQuestGetAllReward`, `VipGetEveryDayReward`, `ReceiveBattlePassAllReward`, `PveTaskRewardGetAll`, `TaskRewardGetDayAct` | Claims diarios sin params |
+
+### Hospital (mensajes crudos por nombre, capturados con sniffer)
+
+| Mensaje | Params | Efecto |
+|---------|--------|--------|
+| `hospital.cure` | `{arr={[armyId]=healNum,...}, gold=0}` | Encola lote de curación — `arr` es **mapa id→num**, no array de objetos |
+| `al.call.help` | `q.uuid, 1, 3, '1;0'` | Pide ayuda de alianza para la cola |
+| `queue.finish` | `{uuid=q.uuid}` | Cobra la cola terminada (`IsEnd`) |
+| `queue.ccd.m.new` | `{isGold=0, qUUID=q.uuid, itemIDs='200241;6'}` | Acelera cola con items (no lo usa el bot) |
+
+⚠️ La cola Hospital tiene **`uuid` y `funcUuid` distintos** — los mensajes usan `uuid`.
 
 ⚠️ `AlHelpAll` **no funciona sin tarjeta mensual** — es el auto-help premium.
 El mecanismo manual es `AllianceRenderHelp` por cada `helpId`.
@@ -64,3 +78,32 @@ El mecanismo manual es `AllianceRenderHelp` por cada `helpId`.
 3. Añade la entrada a `bot/game_api.md` → queda disponible para `do` y para
    cualquier contribuidor.
 4. Si es estable, súbelo a un comando `LUA_*` fijo + paso en `daily`/`watch`.
+
+### Sniffer de mensajes (cuando el formato no sale a la fuerza)
+
+Si un mensaje se envía sin error pero el server lo ignora (~15 formatos
+fallidos con `hospital.cure`), captura el envío REAL de la UI con un wrapper:
+
+```lua
+_G.__sniff_log = {}
+local orig = SFSNetwork.SendMessage
+SFSNetwork.SendMessage = function(...)
+  local a = {...}
+  pcall(function()
+    local str = ''
+    for i,v in ipairs(a) do
+      if type(v)=='table' then
+        local parts={}
+        for k,vv in pairs(v) do parts[#parts+1]=tostring(k)..'='..tostring(vv) end
+        str=str..i..':{'..table.concat(parts,',')..'} '
+      else str=str..i..':'..tostring(v)..' ' end
+    end
+    _G.__sniff_log[#_G.__sniff_log+1] = str
+  end)
+  return orig(...)
+end
+```
+
+Haz la acción a mano en la UI, luego `exec "return table.concat(_G.__sniff_log,' | ')"`.
+El buffer persiste en `_G` aunque te desconectes — los `print` en cambio
+solo llegan mientras hay un agente attachado. Se limpia al reiniciar el juego.

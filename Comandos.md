@@ -24,6 +24,7 @@ python -u lastz_agent.py <comando>
 | `mail` | Reclama todo el correo con recompensa (18 grupos V4) |
 | `radar` | Reclama eventos de radar terminados (`BatchDetectEventRewardReceive`) |
 | `gift` | Reclama todos los regalos de alianza |
+| `heal` | Cura heridos del hospital por lotes: cobra la cola si terminó (`queue.finish`), encola el siguiente lote (`hospital.cure` {arr=armyId→num, gold=0}) y pide ayuda de alianza (`al.call.help`). El watch lo corre cada ciclo — lotes 100/32/42 ≈ cola ~2h. Ver [[API interna]] |
 
 ## Alianza y datos
 

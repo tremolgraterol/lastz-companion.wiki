@@ -11,6 +11,7 @@
 - [[API interna]]
 - [[El comando do]]
 - [[Chatbot]]
+- [[Hospital]]
 - [[Observador de presencia]]
 - [[Ranking y baremo]]
 

@@ -10,6 +10,11 @@ sin clics, sin macros, sin OCR.
 
 <sub>Proyecto de fans, sin afiliación — sin assets del juego.</sub>
 
+🌐 [[Home.en|English]] · **Español** · [[Home.pt|Português]] ·
+[[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] ·
+[[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] ·
+[[Home.ko|한국어]] · [[Home.ja|]] · [[Home.zh-CN|]]
+
 ## Empezar
 
 | Página | Qué encontrarás |

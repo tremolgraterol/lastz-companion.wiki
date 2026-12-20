@@ -19,3 +19,16 @@
 - [[Roadmap]]
 - [README (EN)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.md)
 - [README (ES)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.es.md)
+
+**Idiomas / Languages**
+- [[Home.en|English]]
+- [[Home.pt|Português]]
+- [[Home.vi|Tiếng Việt]]
+- [[Home.tr|Türkçe]]
+- [[Home.id|Indonesia]]
+- [[Home.de|Deutsch]]
+- [[Home.fr|Français]]
+- [[Home.ru|Русский]]
+- [[Home.ko|한국어]]
+- [[Home.ja|]]
+- [[Home.zh-CN|]]

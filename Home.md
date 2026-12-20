@@ -1,8 +1,14 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tremolgraterol/lastz-companion/main/img/icono.jpeg" width="200" alt="lastz-companion logo">
+</p>
+
 # lastz-companion — Wiki
 
 Tu copiloto para **Last Z: Survival Shooter**: bot de rutinas, herramientas de
 gestión de alianza y chatbot con LLM local. Todo por inyección Lua en vivo —
 sin clics, sin macros, sin OCR.
+
+<sub>Proyecto de fans, sin afiliación — sin assets del juego.</sub>
 
 ## Empezar
 

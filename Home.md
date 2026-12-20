@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tremolgraterol/lastz-companion/main/img/icono.jpeg" width="200" alt="lastz-companion logo">
+  <img src="https://raw.githubusercontent.com/tremolgraterol/lastz-companion/main/img/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
 # lastz-companion — Wiki

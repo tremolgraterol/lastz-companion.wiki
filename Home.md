@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tremolgraterol/lastz-companion/main/img/banner.jpeg" width="860" alt="lastz-companion">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
 # lastz-companion — Wiki
@@ -49,7 +49,7 @@ sin clics, sin macros, sin OCR.
 ## Autor
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tremolgraterol/lastz-companion/main/img/perfil.png" width="160" alt="Tr3w0L — OMEGA">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/perfil.png" width="160" alt="Tr3w0L — OMEGA">
 </p>
 
 **[0mG]Tr3w0L** — R4 de **OMEGA**, zona de batalla #789.

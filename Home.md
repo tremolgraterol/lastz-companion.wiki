@@ -46,6 +46,15 @@ sin clics, sin macros, sin OCR.
 - [Descarga del instalador (PC)](https://bucket.last-z.com/LastZ_Setup_70.exe)
 - [Guías de referencia (lastzguides.com)](https://lastzguides.com)
 
+## Autor
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tremolgraterol/lastz-companion/main/img/perfil.png" width="160" alt="Tr3w0L — OMEGA">
+</p>
+
+**[0mG]Tr3w0L** — R4 de **OMEGA**, zona de batalla #789.
+El bot nació para mantener la alianza activa y conectada.
+
 > ⚠️ Automatizar un juego online puede violar sus Términos de Servicio.
 > Este proyecto existe para **mantener a la comunidad activa y conectada** —
 > úsalo bajo tu responsabilidad.

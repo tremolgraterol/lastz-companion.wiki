@@ -13,6 +13,34 @@ disclaimer. Mitigaciones reales:
 
 El riesgo nunca es cero. Bajo tu responsabilidad.
 
+## Mi antivirus / SmartScreen me advierte — ¿es virus?
+
+**No es virus, pero es NORMAL que avise.** El bot usa patrones que la
+heurística de un AV no puede distinguir de malware:
+
+- **Inyección de código** en `Survival.exe` (Frida) — es el vector clásico
+  de malware, y también la técnica central de este bot. Es como funciona,
+  es deliberado y está auditado en `agent/index.ts`.
+- **Descarga + ejecución silenciosa** — `install.bat` baja el instalador
+  oficial de Python y lo corre sin ventana: patrón típico de *dropper*.
+- **Persistencia oculta** — Run key + Startup + `pythonw` sin ventana.
+- **Sin firma de código** — SmartScreen muestra "editor desconocido"
+  en cualquier cosa bajada sin certificado.
+
+Qué hacer según quién avisa:
+
+- **SmartScreen** ("Windows protected your PC"): More info → Run anyway.
+  Es solo reputación de descarga — el archivo viene del ZIP del repo.
+- **Antivirus en tiempo real** bloqueando `frida`/`lastz_agent.py`:
+  agrega la **carpeta del repo a exclusiones** del AV (Windows Security →
+  Virus & threat protection → Exclusions → Add folder).
+- **Kaspersky/Bitdefender/McAfee**: son los más agresivos con inyección de
+  procesos — mismo remedio, exclusión de carpeta.
+
+El proyecto es 100% código abierto — `install.bat`, `lastz_agent.py` y
+`agent/index.ts` son legibles línea a línea. No hay binarios empaquetados
+ni ofuscados: lo que ves es lo que corre.
+
 ## El watch corre pero "no hace nada"
 
 Es a propósito — solo actúa **cuando hay trabajo real**. Cada ciclo consulta

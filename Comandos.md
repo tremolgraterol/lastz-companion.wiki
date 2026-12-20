@@ -54,11 +54,13 @@ python -u lastz_agent.py <comando>
 
 ```bash
 python -u auto_bot.py        # vigila Survival.exe -> arranca/para el watch
-bot\auto_bot.vbs             # igual pero sin ventana (doble click)
-bot\auto_bot.bat             # con ventana visible (para ver logs)
+bot\auto_bot.bat             # igual, con ventana visible (para ver logs)
 ```
 
-Con acceso directo en `shell:startup` es completamente automático.
+Con acceso directo a `pythonw -u bot\auto_bot.py` en `shell:startup` +
+Run key `LastZAutoBot` es completamente automático (el instalador crea
+ambos). NO uses `auto_bot.vbs` — VBScript está deprecado en Win11 26H2+
+y muere sin rastro al arrancar.
 
 ## Ejemplos típicos
 

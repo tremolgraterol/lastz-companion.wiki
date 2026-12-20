@@ -15,8 +15,8 @@ por día, arena, Furylord, SVS/Capital Clash, radar, bounty, economía F2P y
 rutina diaria.
 
 **Es un archivo editable — no hay que tocar código.** ¿El bot respondió algo
-viejo o incompleto? Edita `game_knowledge.md` y el próximo arranque del watch
-usa la versión nueva.
+viejo o incompleto? Edita `game_knowledge.md` y la próxima consulta al LLM
+ya usa la versión nueva (se recarga por llamada, sin reiniciar nada).
 
 ### 2. Neutralidad
 

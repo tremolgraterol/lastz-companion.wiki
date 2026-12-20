@@ -19,7 +19,8 @@
    - `[1/4]` Verifica que Python existe (si no, te dice cómo instalarlo)
    - `[2/4]` `pip install frida` (la única dependencia real)
    - `[3/4]` Pregunta si quieres auto-arranque con Windows → crea
-     `lastz-companion.lnk` en `shell:startup` apuntando a `bot\auto_bot.vbs`
+     `lastz_auto_bot.lnk` en `shell:startup` + Run key `LastZAutoBot`,
+     ambos apuntando a `pythonw -u bot\auto_bot.py` (sin ventana)
    - `[4/4]` Si el juego está abierto, corre `status` de prueba
 
 ## Instalación manual
@@ -33,14 +34,21 @@ repo — solo necesitas Node/frida-compile si quieres *modificarlo*.
 
 ## Auto-arranque con Windows (opcional)
 
-Si dijiste que sí en el instalador, ya está. Manualmente:
+Si dijiste que sí en el instalador, ya está (dos vías: acceso directo en
+`shell:startup` + Run key `HKCU\...\Run\LastZAutoBot`). Manualmente:
 
 1. `Win+R` → `shell:startup` → Enter
-2. Crea un **acceso directo** a `bot\auto_bot.vbs` ahí
-   (acceso directo, no copia — el script se auto-localiza por su propia ruta)
+2. Crea un **acceso directo** que apunte a:
+   `C:\Python313\pythonw.exe -u "C:\...\bot\auto_bot.py"`
+   (ajusta las rutas — `pythonw` = Python sin ventana)
 
-Efecto: al encender el PC, `auto_bot` vigila en segundo plano; al abrir el
+Efecto: al iniciar sesión, `auto_bot` vigila en segundo plano; al abrir el
 juego, el `watch` arranca solo; al cerrarlo, se detiene.
+
+> ⚠️ **No uses `auto_bot.vbs`**: Windows 11 26H2+ depreca VBScript —
+> `wscript` en el arranque muere sin rastro (evento
+> `VBScriptDeprecationAlert`). Las vías actuales apuntan directo a
+> `pythonw.exe` — ya no hace falta el wrapper.
 
 ## Verificar que funciona
 

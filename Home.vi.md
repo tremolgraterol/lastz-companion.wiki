@@ -8,7 +8,7 @@ Trợ lý cho **Last Z: Survival Shooter**: bot tự động hóa hằng ngày, 
 
 <sub>Dự án cộng đồng, không liên kết chính thức — không dùng tài nguyên game.</sub>
 
-🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] · **Tiếng Việt** · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] · [[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] · [[Home.ko|한국어]] · [[Home.ja|日本語]] · [[Home.zh-CN|简体中文]]
+🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · **Tiếng Việt** · [Türkçe](Home.tr) · [Indonesia](Home.id) · [Deutsch](Home.de) · [Français](Home.fr) · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">

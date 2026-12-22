@@ -8,7 +8,7 @@ Kopilot kamu untuk **Last Z: Survival Shooter**: bot rutinitas, panel desktop de
 
 <sub>Proyek penggemar, tidak berafiliasi — tanpa aset game.</sub>
 
-🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] · [[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · **Indonesia** · [[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] · [[Home.ko|한국어]] · [[Home.ja|日本語]] · [[Home.zh-CN|简体中文]]
+🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · **Indonesia** · [Deutsch](Home.de) · [Français](Home.fr) · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">

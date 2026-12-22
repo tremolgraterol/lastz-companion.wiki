@@ -8,7 +8,7 @@ Votre copilote pour **Last Z: Survival Shooter** : bot de routines, panneau de b
 
 <sub>Projet de fans, non affilié — aucun asset du jeu utilisé.</sub>
 
-🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] · [[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] · [[Home.de|Deutsch]] · **Français** · [[Home.ru|Русский]] · [[Home.ko|한국어]] · [[Home.ja|日本語]] · [[Home.zh-CN|简体中文]]
+🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · [Indonesia](Home.id) · [Deutsch](Home.de) · **Français** · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">

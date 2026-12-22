@@ -23,15 +23,15 @@
 - [Docs Site (12 idiomas)](https://tremolgraterol.github.io/lastz-companion/)
 
 **Idiomas / Languages**
-- [[Home.en|English]]
-- [[Home|Español]]
-- [[Home.pt|Português]]
-- [[Home.vi|Tiếng Việt]]
-- [[Home.tr|Türkçe]]
-- [[Home.id|Indonesia]]
-- [[Home.de|Deutsch]]
-- [[Home.fr|Français]]
-- [[Home.ru|Русский]]
-- [[Home.ko|한국어]]
-- [[Home.ja|日本語]]
-- [[Home.zh-CN|简体中文]]
+- [English](Home.en)
+- [Español](Home)
+- [Português](Home.pt)
+- [Tiếng Việt](Home.vi)
+- [Türkçe](Home.tr)
+- [Indonesia](Home.id)
+- [Deutsch](Home.de)
+- [Français](Home.fr)
+- [Русский](Home.ru)
+- [한국어](Home.ko)
+- [日本語](Home.ja)
+- [简体中文](Home.zh-CN)

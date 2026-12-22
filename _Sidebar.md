@@ -2,7 +2,7 @@
 
 **Empezar**
 - [[Home]]
-- [Descargar v1.0.8 (Setup EXE)](https://github.com/tremolgraterol/lastz-companion/releases/latest)
+- [Descargar última versión (Setup EXE)](https://github.com/tremolgraterol/lastz-companion/releases/latest)
 - [[Instalación]]
 - [[Comandos]]
 - [[FAQ]]

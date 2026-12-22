@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (简体中文 · v1.0.8)
+# lastz-companion — Wiki (简体中文)
 
 **《Last Z: Survival Shooter》** 智能副驾驶：日常自动化机器人、基于 SQLite 的联盟报表桌面面板与本地 LLM 聊天助手。全部通过实时 Lua 注入实现 — 无需模拟点击、无需宏、无需 OCR。
 
@@ -11,10 +11,10 @@
 🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · [Indonesia](Home.id) · [Deutsch](Home.de) · [Français](Home.fr) · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · **简体中文**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion">
 </p>
 
-## 快速开始 (v1.0.8)
+## 快速开始
 
 1. 下载 [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest)（或便携版 `lastz-companion.zip`）— **无需安装 Python**。
 2. 安装后保持 `Survival.exe` 打开，启动 **lastz-companion**。

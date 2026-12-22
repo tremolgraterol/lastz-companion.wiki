@@ -10,8 +10,8 @@ con la sesión real del jugador.
 ## El transporte
 
 ```
-Python (lastz_agent.py)
-   │  escribe %TEMP%\lastz_bot_cmd_v9.lua   (chunk lua + nonce)
+Python (bot/transport.py + lastz_agent.py)
+   │  escribe %TEMP%\lastz_bot_cmd_v10.lua   (chunk lua + nonce)
    ▼
 Listener Lua registrado en UpdateBeat
    │  corre en el HILO PRINCIPAL del juego, cada ~0.5s (30 frames)
@@ -38,10 +38,32 @@ print('LZB|'..nonce..'|'..ok..'|'..ret)
   30s (la mayoría de timeouts son juego ocupado, no listener muerto),
   2) solo si sigue muerto → `reattach()` con cooldown de 60s — la ráfaga
   de attach/detach de Frida desestabilizaba el proceso.
-- **Hook de salida nativo**: el interceptor de `Debug.Log` lee el
+- **Hook de salida nativo (límite 8 KB)**: el interceptor de `Debug.Log` lee el
   `Il2CppString` en memoria directa (klass check + offset) — antes llamaba
   al `ToString()` managed por cada log del juego y eso crasheaba
-  `UnityPlayer.dll` bajo carga (0xc0000005).
+  `UnityPlayer.dll` bajo carga (0xc0000005). Por seguridad y rendimiento,
+  `agent/index.ts` descarta strings de más de **8192 bytes**; lecturas largas
+  como `chat_new()` limitan su lote (25 mensajes / 5500 caracteres) para no
+  superar ese umbral.
+
+## Arquitectura modular (`bot/`)
+
+El código está separado por dominios en un grafo de dependencias acíclico
+(los módulos de lógica y datos se importan y prueban sin `frida`):
+
+| Módulo | Responsabilidad |
+|--------|-----------------|
+| `app.py` | Lanzador del ejecutable único (`dashboard` + vigilante + `--watch` / `--config`) |
+| `lastz_agent.py` | CLI y orquestador del ciclo `watch` 24/7 |
+| `transport.py` | Adjunto Frida, listener `UpdateBeat`, nonce y auto-recuperación |
+| `lua_scripts.py` | Bloques Lua in-game (hooks de colas/ayudas, claims, hospital, radar, chat, ranking) |
+| `config.py` | Rutas, carga de `config.json` + `config.local.json`, `safe_print` |
+| `chatbot.py` | RAG por secciones (`_kb_select`), gate de dominio (`_kb_has_topic`), LLM local y filtros |
+| `alliance_data.py` | `VS_TIPS`, observador de presencia y exportación de rankings / VS |
+| `reports.py` | Seguimiento general unificado, baremo y comandos `!` de reportes para R4/R5 |
+| `db.py` | Base SQLite (`ranking/lastz.db`): presencia, VS, rankings históricos y Ko-fi |
+| `dashboard.py` | Panel de escritorio Tkinter (ventana normal con pin opcional `📌`) |
+| `config_gui.py` / `i18n.py` | Ventana de configuración e internacionalización (`auto / en / es`) |
 
 ## Limitaciones y trampas (documentadas)
 

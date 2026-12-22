@@ -33,13 +33,36 @@ python -u lastz_agent.py <comando>
 | `rank [dir]` | Exporta las 4 tablas del ranking (poder, matanzas, contrib. diaria, semanal) + roster a `ranking/historial/<fecha>/` — datos exactos del servidor |
 | `presencia` | Informe del observador de conexiones: histograma 24h, matriz día×franja, solapamiento contigo, minutos por miembro |
 
-## Chat
+## Chat y anuncios
 
 | Comando | Qué hace |
 |---------|----------|
 | `chat [room] [n]` | Lee los últimos n mensajes. Rooms: `alliance` (defecto), `r4r5` |
 | `say [room] <texto>` | Escribe en el chat como tu personaje |
+| `news [--msg]` | Consulta el feed oficial de noticias del juego (con `--msg` publica en el chat) |
+| `announce <texto>` | Envía un aviso oficial de alianza |
+| `vote "<pregunta>" "<opt1;opt2>" [horas]` | Crea una votación en el chat de alianza |
 | `chatbot [--auto]` | Alias de `watch` en modo solo-vigilancia de chats |
+
+## Disparadores en el chat (solo R4/R5)
+
+Mientras `watch` está activo, cualquier oficial **R4/R5** puede escribir estos
+comandos directamente en el chat de alianza o en la sala R4/R5 (funcionan sin
+LM Studio y dividen las respuestas en bloques compactos ≤240 caracteres):
+
+| Comando (ES / EN) | Qué devuelve |
+|-------------------|--------------|
+| `!reporte` / `!report` | Resumen ejecutivo semanal (top, sin aporte, bajas, inactivos) |
+| `!top [N]` | Top N jugadores por Score ponderado por actividad |
+| `!vs [N]` | Top N en VS semanal |
+| `!sinaporte` / `!nooutput` | Conectados con poco o nulo aporte medible |
+| `!bajas` / `!poder` / `!loss` | Pérdidas de poder (`guerra` si hubo kills vs `abandono`) |
+| `!inactivos` / `!inactive` | Jugadores con ≥2 días sin conectar |
+| `!jugador <nombre>` / `!player <nombre>` | Ficha individual (estado, score, horas, ΔPoder, ΔKills, VS, off) |
+| `!comandos` / `!cmds` | Lista rápida de triggers disponibles |
+| `!bot <pregunta>` | Fuerza consulta directa al chatbot |
+
+Ver [[Ranking y baremo]] para las reglas de cálculo del Score y estados.
 
 ## Avanzado
 

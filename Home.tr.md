@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (Türkçe · v1.0.8)
+# lastz-companion — Wiki (Türkçe)
 
 **Last Z: Survival Shooter** için yardımcı pilot: rutin botu, SQLite ittifak raporları içeren masaüstü paneli ve yerel LLM sohbet botu — canlı Lua enjeksiyonu ile tıklama, makro veya OCR olmadan çalışır.
 
@@ -11,10 +11,10 @@
 🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · **Türkçe** · [Indonesia](Home.id) · [Deutsch](Home.de) · [Français](Home.fr) · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion">
 </p>
 
-## Hızlı Başlangıç (v1.0.8)
+## Hızlı Başlangıç
 
 1. [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (veya `lastz-companion.zip`) indirin — **Python gerekmez**.
 2. Kurun ve `Survival.exe` açıkken **lastz-companion** uygulamasını açın.

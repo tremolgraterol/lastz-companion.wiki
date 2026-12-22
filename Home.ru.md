@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (Русский · v1.0.8)
+# lastz-companion — Wiki (Русский)
 
 Помощник для **Last Z: Survival Shooter**: бот ежедневной рутины, десктопная панель с отчётами альянса в SQLite и локальный LLM чат-бот через живую Lua-инъекцию — без кликов, макросов и OCR.
 
@@ -11,10 +11,10 @@
 🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · [Indonesia](Home.id) · [Deutsch](Home.de) · [Français](Home.fr) · **Русский** · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion">
 </p>
 
-## Быстрый старт (v1.0.8)
+## Быстрый старт
 
 1. Скачайте [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (или `lastz-companion.zip`) — **Python не нужен**.
 2. Установите и откройте **lastz-companion** при запущенной `Survival.exe`.

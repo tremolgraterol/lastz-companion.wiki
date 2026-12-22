@@ -24,22 +24,27 @@ heurística de un AV no puede distinguir de malware:
 - **Descarga + ejecución silenciosa** — `install.bat` baja el instalador
   oficial de Python y lo corre sin ventana: patrón típico de *dropper*.
 - **Persistencia oculta** — Run key + Startup + `pythonw` sin ventana.
-- **Sin firma de código** — SmartScreen muestra "editor desconocido"
-  en cualquier cosa bajada sin certificado.
+- **Firma de código (SignPath)**: los binarios de los Releases oficiales
+  (`lastz-companion.exe` y `lastz-companion-setup.exe`) están **firmados con
+  Authenticode y escaneados contra malware vía SignPath**. Aun así, una
+  versión recién publicada (reputación baja inicial en SmartScreen) o la
+  inyección de Frida pueden disparar un aviso la primera vez.
 
 Qué hacer según quién avisa:
 
-- **SmartScreen** ("Windows protected your PC"): More info → Run anyway.
-  Es solo reputación de descarga — el archivo viene del ZIP del repo.
-- **Antivirus en tiempo real** bloqueando `frida`/`lastz_agent.py`:
-  agrega la **carpeta del repo a exclusiones** del AV (Windows Security →
-  Virus & threat protection → Exclusions → Add folder).
+- **SmartScreen** ("Windows protected your PC"): *Más información → Ejecutar
+  de todas formas*.
+- **Antivirus en tiempo real** bloqueando `frida`/`lastz-companion.exe`:
+  agrega la **carpeta de instalación o del repo a exclusiones** del AV
+  (Seguridad de Windows → Protección contra virus y amenazas → Exclusiones →
+  Agregar carpeta).
 - **Kaspersky/Bitdefender/McAfee**: son los más agresivos con inyección de
   procesos — mismo remedio, exclusión de carpeta.
 
-El proyecto es 100% código abierto — `install.bat`, `lastz_agent.py` y
-`agent/index.ts` son legibles línea a línea. No hay binarios empaquetados
-ni ofuscados: lo que ves es lo que corre.
+El proyecto es 100% código abierto — el instalador (`build_setup/lastz_setup.nsi`),
+los módulos Python en `bot/` y el agente Frida (`agent/index.ts`) son legibles
+línea a línea y las compilaciones oficiales se construyen de forma pública en
+GitHub Actions antes de firmarse en SignPath.
 
 ## El watch corre pero "no hace nada"
 
@@ -69,7 +74,7 @@ reattach + reinstall automático — reintenta. Si persiste: cierra procesos
 
 ## ¿Por qué un solo daemon para todo?
 
-El transporte es un archivo compartido (`%TEMP%\lastz_bot_cmd_v9.lua`) — dos
+El transporte es un archivo compartido (`%TEMP%\lastz_bot_cmd_v10.lua`) — dos
 procesos se roban los comandos/resultados mutuamente. Por eso `watch`
 integra claims + chats + presencia en un solo proceso, y `auto_bot` tiene
 lock anti-duplicados.

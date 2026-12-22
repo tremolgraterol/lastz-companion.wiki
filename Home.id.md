@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (Indonesia · v1.0.8)
+# lastz-companion — Wiki (Indonesia)
 
 Kopilot kamu untuk **Last Z: Survival Shooter**: bot rutinitas, panel desktop dengan laporan aliansi SQLite, dan chatbot LLM lokal lewat injeksi Lua langsung — tanpa klik, tanpa makro, tanpa OCR.
 
@@ -11,10 +11,10 @@ Kopilot kamu untuk **Last Z: Survival Shooter**: bot rutinitas, panel desktop de
 🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · **Indonesia** · [Deutsch](Home.de) · [Français](Home.fr) · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion">
 </p>
 
-## Mulai Cepat (v1.0.8)
+## Mulai Cepat
 
 1. Unduh [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (atau `lastz-companion.zip`) — **tanpa perlu Python**.
 2. Instal dan jalankan **lastz-companion** saat `Survival.exe` terbuka.

@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (한국어 · v1.0.8)
+# lastz-companion — Wiki (한국어)
 
 **Last Z: Survival Shooter** 코파일럿: 일일 루틴 봇, SQLite 연맹 리포트 대시보드, 로컬 LLM 챗봇. 실시간 Lua 인젝션으로 동작하며 클릭·매크로·OCR이 필요 없습니다.
 
@@ -11,10 +11,10 @@
 🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · [Indonesia](Home.id) · [Deutsch](Home.de) · [Français](Home.fr) · [Русский](Home.ru) · **한국어** · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion">
 </p>
 
-## 빠른 시작 (v1.0.8)
+## 빠른 시작
 
 1. [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (또는 `lastz-companion.zip`) 다운로드 — **Python 불필요**.
 2. 설치 후 `Survival.exe`가 실행된 상태에서 **lastz-companion**을 엽니다.

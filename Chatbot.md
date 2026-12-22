@@ -1,24 +1,35 @@
 # Chatbot
 
-El chatbot lee el chat de la alianza (y el grupo de oficiales R4/R5) cada
-~15 segundos y responde **solo a preguntas** — nunca inicia conversación ni
-monopoliza el chat. Habla como un colega más: frases cortas, tono de jugador,
-≤220 caracteres, jamás se presenta ni dice que es una IA.
+El chatbot (módulo `bot/chatbot.py`) lee el chat de la alianza (y el grupo de
+oficiales R4/R5) cada ~15 segundos y responde **solo a preguntas** (o comandos
+`!` de oficiales) — nunca inicia conversación ni monopoliza el chat. Habla como
+un colega más: frases cortas, tono de jugador, ≤350 caracteres, jamás se
+presenta ni dice que es una IA.
 
 ## Las tres piezas
 
 ### 1. Base de conocimiento — `bot/game_knowledge.md`
 
-Todo lo que el bot sabe del juego, destilado de la guía de la comunidad
-(lastzguides.com): HQ, investigación, héroes y facciones, Alliance Duel día
-por día, arena, Furylord, SVS/Capital Clash, radar, bounty, economía F2P y
-rutina diaria.
+Todo lo que el bot sabe del juego, destilado de guías de la comunidad
+([lastzguides.com](https://lastzguides.com) y el planificador
+[StressWar Planner](https://lastz.stresswar.com)): HQ, investigación (incluyendo
+duraciones base de *Alliance Recognition* y enlaces al calculador), héroes y
+facciones, Alliance Duel día por día, arena, Furylord, SVS/Capital Clash,
+radar, bounty, economía F2P y rutina diaria.
 
 **Es un archivo editable — no hay que tocar código.** ¿El bot respondió algo
 viejo o incompleto? Edita `game_knowledge.md` y la próxima consulta al LLM
-ya usa la versión nueva (se recarga por llamada, sin reiniciar nada).
+ya usa la versión nueva (se recarga por llamada, sin reiniciar nada). En lugar
+de volcar el documento entero, `_kb_select()` extrae solo las secciones
+relevantes para la pregunta (RAG ligero local).
 
-### 2. Neutralidad
+### 2. Neutralidad y gate de dominio
+
+Antes de invocar el LLM, `_kb_has_topic()` comprueba que el mensaje realmente
+trate un tema del juego — charla social, bromas o temas ajenos se ignoran en
+silencio. Además, el detector multilingüe reconoce preguntas en español, inglés,
+francés, portugués, alemán y otros idiomas **incluso sin signo `?`** (por
+ejemplo *"quelqu'un sait..."*, *"anyone know..."*, *"alguien sabe..."*).
 
 El prompt del LLM lo restringe al documento: si la respuesta no está en el
 conocimiento, si el tema no es del juego (política, chisme, lo que sea), o si
@@ -46,8 +57,25 @@ chat de alianza qué puntúa ese día del Alliance Duel:
 | Sábado | Día 6 Combate — TvT, bounties, teleport gratis |
 | Domingo | Preparación — guardar radar y cofres para el lunes |
 
-Los textos son **fijos** (tabla `VS_TIPS` en `lastz_agent.py`) — un anuncio
+Los textos son **fijos** (tabla `VS_TIPS` en `bot/alliance_data.py`) — un anuncio
 automático no puede arriesgar que el LLM invente un dato.
+
+## Reportes bajo demanda en el chat (R4/R5)
+
+Además de responder preguntas, los oficiales de la alianza (**R4/R5**,
+verificados contra el roster en vivo) pueden pedir reportes resumidos desde el
+propio chat de alianza o de oficiales, sin subir imágenes y sin depender del
+LLM (`bot/reports.py`):
+
+- `!reporte` / `!report` — resumen general (top, sin aporte, bajas, inactivos)
+- `!top [N]` · `!vs [N]` — mejores por Score ponderado o ranking VS semanal
+- `!sinaporte` / `!nooutput` — conectados con aporte nulo o mínimo
+- `!bajas` / `!loss` — caídas de poder (distingue guerra/kills vs abandono)
+- `!inactivos` / `!inactive` — ≥2 días sin conectar
+- `!jugador <nombre>` / `!player <nombre>` — ficha individual
+- `!comandos` / `!cmds` — lista rápida de comandos
+
+Ver detalle completo en [[Ranking y baremo]].
 
 ## Modos
 
@@ -66,7 +94,7 @@ Antes de que nada salga al chat, la respuesta pasa por filtros:
 
 - Variantes de "no responder" → silencio
 - Mensajes de <4 caracteres o un `?` suelto → ni siquiera se consulta el LLM
-- Respuesta >220 chars o vacía → descarte
+- Respuesta >350 chars o vacía → descarte
 - "soy un bot" / "como IA" y similares → bloqueado
 - El LLM corre local (LM Studio, `qwen/qwen3.5-9b`, `--reasoning off`)
 

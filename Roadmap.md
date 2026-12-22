@@ -1,14 +1,15 @@
 # Roadmap
 
-## Completado recientemente (v1.0.8)
+## Completado recientemente
 
-- ✅ **Instalador Windows (`lastz-companion-setup.exe`)** firmado con ícono oficial y accesos directos
-- ✅ **Pestaña Informes / Reports completa** en SQLite (`lastz.db`): Poder, Matanzas, Contribución semanal/diaria, HQ, Rango y VS con **selector de semana ISO** y **Exportar CSV**
-- ✅ **Selector rápido de idioma** (`🌐 EN / ES / Auto`) en la cabecera del panel
+- ✅ **Arquitectura modular (`bot/`)**: separación en módulos acíclicos por dominio (`config`, `lua_scripts`, `transport`, `chatbot`, `alliance_data`, `reports`, `db`, `lastz_agent`, `dashboard`, `app`), con pruebas unitarias offline sin `frida`
+- ✅ **Reportes bajo demanda por chat para R4/R5**: `!reporte`, `!top`, `!vs`, `!sinaporte`, `!bajas`, `!inactivos`, `!jugador <nombre>` y `!comandos` directo en el chat del juego (sin imágenes ni LLM)
+- ✅ **Seguimiento general unificado en Informes (`lastz.db`)**: `Estado`, `Score 0–100` ponderado por actividad efectiva, `Horas`, `ΔPoder`, `ΔKills`, `Contrib.`, `VS sem`, `Off`, filtros (`Sin aporte`, `Pérdida de poder` guerra vs abandono, `Inactivos`), **selector de semana ISO** y **Exportar CSV**
+- ✅ **Instalador Windows (`lastz-companion-setup.exe`)** endurecido (cierra instancia previa, preserva `config.json`, arranque con Windows opcional) y **firmado con Authenticode vía SignPath**
+- ✅ **Panel con ventana normal + pin opcional `📌`** y **selector rápido de idioma** (`🌐 EN / ES / Auto`) en la cabecera
+- ✅ **Chatbot multilingüe con RAG y gate de dominio**: preguntas sin `?` (ES/EN/FR/PT/DE...), base `game_knowledge.md` con **StressWar Planner** y `chat_new()` protegido bajo el límite de 8 KB de `Debug.Log`
 - ✅ **Fuel / Hero effect skills** (`HeroEffectSkillManager`) integrado en `watch` y `daily`
-- ✅ **Chatbot con contexto** (últimos 12 mensajes por sala) + retrieval por secciones de `game_knowledge.md`
-- ✅ **Alertas de ataques entrantes** (toast nativo Windows + sonido + webhook opcional)
-- ✅ **Votación nativa del tablón** (`vote` vía `update.alliance.vote`)
+- ✅ **Alertas de ataques entrantes** (toast nativo Windows + sonido + webhook opcional) y **votación nativa del tablón** (`vote`)
 
 ## Pendiente conocido (por verificar en vivo)
 
@@ -22,7 +23,6 @@
 ## Próximas mejoras de arquitectura (v1.1.x)
 
 - Canal IPC local en el `watch` (socket/pipe) para que comandos CLI (`exec`, `say`, `rank`, `vote`) no compitan por el archivo de comandos
-- Modularización de `bot/lastz_agent.py` en paquetes más pequeños
 - Más idiomas en la interfaz gráfica (`i18n.py`)
 - Soporte multi-cuenta (un agente por sesión de juego)
 

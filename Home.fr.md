@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (Français · v1.0.8)
+# lastz-companion — Wiki (Français)
 
 Votre copilote pour **Last Z: Survival Shooter** : bot de routines, panneau de bureau avec rapports d'alliance SQLite et chatbot LLM local par injection Lua en direct — sans clics, sans macros, sans OCR.
 
@@ -11,10 +11,10 @@ Votre copilote pour **Last Z: Survival Shooter** : bot de routines, panneau de b
 🌐 [English](Home.en) · [Español](Home) · [Português](Home.pt) · [Tiếng Việt](Home.vi) · [Türkçe](Home.tr) · [Indonesia](Home.id) · [Deutsch](Home.de) · **Français** · [Русский](Home.ru) · [한국어](Home.ko) · [日本語](Home.ja) · [简体中文](Home.zh-CN)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion">
 </p>
 
-## Démarrage rapide (v1.0.8)
+## Démarrage rapide
 
 1. Téléchargez [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (ou `lastz-companion.zip`) — **sans Python**.
 2. Installez et ouvrez **lastz-companion** avec `Survival.exe` lancé.

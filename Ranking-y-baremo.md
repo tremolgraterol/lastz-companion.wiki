@@ -19,6 +19,20 @@ En una sola tabla limpia (`# | Jugador | Rango | HQ | Estado | Score | Horas | �
 - Cambiar entre **cualquier semana ISO guardada** (`2026-W52`, `2026-W51`, ...), buscar por nombre, ocultar granjas y ordenar por cualquier columna.
 - Hacer clic en **Exportar CSV** para generar `ranking/reporte_<semana>.csv` con el desglose completo (incluyendo `poder_antes/ahora`, `kills_antes/ahora`, `sesiones`, `VS 4sem`, `score` general y `score_hq`).
 
+## Disparadores de reportes desde el chat (R4/R5)
+
+Sin necesidad de exportar ni enviar capturas, tu cuenta o cualquier oficial **R4/R5** (`rango >= 4` en `lastz.db`) puede escribir en el chat de **Alianza** o **R4/R5** y el bot responde en esa misma sala en mensajes cortos (≤ 255 caracteres):
+
+| Comando (ES / EN) | Qué devuelve |
+|---|---|
+| `!reporte` / `!report` `[YYYY-Www]` | Resumen general (conteo por estado + Top 5 Score + Top 5 VS) |
+| `!top` / `!vs` `[N]` | Top semanal (Score, VS, Horas) — hasta 15 jugadores |
+| `!sinaporte` / `!nooutput` | Jugadores conectados con ~0 producción + horas online |
+| `!bajas` / `!poder` / `!loss` | Pérdida de poder total + desglose **Guerra** vs **Abandono** |
+| `!inactivos` / `!inactive` | Jugadores inactivos con días offline |
+| `!jugador` / `!player` `<nombre>` | Ficha en 1 línea (Rango, HQ, Estado, Score, Horas, ΔPoder, ΔKills, Contrib, VS, Off) |
+| `!comandos` / `!cmds` | Lista rápida de comandos disponibles |
+
 ## `rank` — exportación manual sin OCR
 
 ```bash

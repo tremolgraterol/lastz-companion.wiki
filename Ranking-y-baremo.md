@@ -1,13 +1,24 @@
-# Ranking y baremo
+# Ranking, Informes y Baremo (v1.0.8)
 
-Dos piezas: `rank` (exporta las tablas del juego sin OCR) y
-`ranking/informe_jueves.py` (scoring semanal de cargos R3/R4).
+El sistema combina captura automática en **SQLite (`ranking/lastz.db`)**, visualización en vivo en la pestaña **Informes / Reports** del dashboard y scripts semanales para oficiales (`ranking/informe_domingo.py` y `ranking/vrtx.py`).
 
-## `rank` — métricas sin capturas
+## Pestaña Informes / Reports en el Dashboard (automático)
+
+Desde **v1.0.8**, el `watch` guarda automáticamente cada ~30 min:
+- **Métricas de miembros** (`member_metrics` en `lastz.db` + CSVs diarios): **Poder, Matanzas, Contribución semanal, Contribución diaria, Nivel HQ, Rango y Días offline**.
+- **Puntos VS diarios/semanales** (`vs_snapshots` en `lastz.db` + `ranking/vs/<YYYY-Www>/`).
+
+En la pestaña **Informes / Reports** del panel puedes:
+- Ver los 10 datos clave de cada miembro (`# | Jugador | Rango | HQ | Poder | Matanzas | Contrib. sem | Contrib. hoy | VS sem | Off`).
+- Cambiar entre **cualquier semana ISO guardada** (`2026-W52`, `2026-W51`, ...).
+- Buscar por nombre, ocultar granjas y ordenar por cualquier columna.
+- Hacer clic en **Exportar CSV** para generar `ranking/reporte_<semana>.csv` listo para Excel/Sheets.
+
+## `rank` — exportación manual sin OCR
 
 ```bash
 python -u lastz_agent.py rank
-# poder=96  matanzas=96  diario=54  semanal=88  roster=96
+# poder=99  matanzas=99  diario=77  semanal=94  roster=99
 ```
 
 | Pestaña del juego | Fuente |
@@ -17,60 +28,22 @@ python -u lastz_agent.py rank
 | Contribución Diario | `DailyAllianceDonaterRank` → `donaterRankList` |
 | Contribución Semanal | `WeekAllianceDonaterRank` → `donaterRankList` |
 
-Salida (drop-in del formato del pipeline OCR viejo):
+Salida en `ranking/historial/<fecha>/` + `ranking/miembros_todos.csv` + tabla `member_metrics` en `ranking/lastz.db`.
 
-```
-ranking/historial/<fecha>/poder.csv      rank,nombre,valor
-ranking/historial/<fecha>/matanzas.csv
-ranking/historial/<fecha>/diario.csv     (solo quienes donaron hoy)
-ranking/historial/<fecha>/semanal.csv
-ranking/miembros_todos.csv               nombre,nivel,poder_M,ultima_conexion
-```
-
-Ventajas sobre el OCR original: valores **exactos**, nombres CJK correctos
-(sin `alias.csv`), y extras que el OCR no veía (`online`, `offLineTime`
-exacto, `uid`).
-
-## `informe_jueves` — el baremo semanal
+## Pipeline semanal de oficiales (`informe_domingo.py` + `vrtx.py`)
 
 ```bash
 cd ranking
-python -u informe_jueves.py                 # usa la fecha de hoy
-python -u informe_jueves.py --fecha 2026-12-18
+python -u informe_domingo.py   # baremo + correo.txt + rachas
+python -u vrtx.py              # tabla de esfuerzo semanal absoluto estilo VRTX
 ```
 
-Lee los 4 CSVs + `miembros_todos.csv`, compara con el `baremo.csv` de la
-semana anterior y genera:
-
-- `baremo.csv` — score por miembro + sugerencia de cargo
-- `correo.txt` — el texto listo para pegar en el chat/correo de alianza
-- `informe.png` — imagen resumen para el grupo
-
-### La fórmula (editable en `ponderacion.csv`)
+### Fórmula del baremo (editable en `ponderacion.csv`)
 
 ```
-score = 40·pct_semanal + 20·pct_kills + 15·actividad + 15·pct_diaria + 10·pct_poder
+score = 30·pct_vs + 25·pct_semanal + 20·pct_kills + 10·actividad + 10·pct_poder + 5·pct_diaria
 ```
 
-- Percentiles sobre el roster, no valores absolutos — justo entre ballenas
-  y novatos.
-- Umbrales: R4 ≥ 70 & ≥80M poder & no-farm; R3 ≥ 45. Requisito de
-  elegibilidad: conectado <48h y contrib > 0.
-- `rachas.csv` cuenta semanas consecutivas bajo el nivel → 2+ = candidato
-  a degradar/expulsar.
-- `excepciones.csv` (miembro,motivo,hasta) → salen EXENTA sin racha.
-- Farms se excluyen de cargo por lista interna.
-
-## Flujo semanal (jueves)
-
-```bash
-cd bot && python -u lastz_agent.py rank      # 5 segundos, juego abierto
-cd ../ranking && python -u informe_jueves.py # baremo + correo + imagen
-```
-
-Ya no hace falta abrir el panel ni hacer scroll — los CSVs son perfectos.
-
-## Historial
-
-Cada semana queda en `ranking/historial/<fecha>/` — deltas automáticos
-vs la semana anterior (subidas/bajadas destacadas en el correo).
+- Percentiles sobre el roster (justo entre ballenas y cuentas medianas).
+- Umbrales configurables en `ponderacion.csv` (ej. R4 ≥ 70 y ≥ 80M poder y no-farm; R3 ≥ 45; requisito < 48h y contrib > 0).
+- `rachas.csv` cuenta semanas consecutivas bajo el nivel; `excepciones.csv` (local, gitignored) permite exentar miembros temporalmente.

@@ -1,72 +1,48 @@
 # Instalación
 
-## Requisitos
+## Opción 1 — Instalador Windows (recomendado, sin Python)
 
-- **Windows 10/11**
-- **Python 3.10+** en el PATH ([python.org](https://python.org/downloads) —
-  marca "Add python.exe to PATH" durante la instalación)
-- **Last Z abierto** (`Survival.exe`) para que el bot funcione
-- Opcional: **LM Studio** con el modelo `qwen/qwen3.5-9b` para el chatbot LLM
-  y el comando `do` (sin él, esas funciones se degradan con elegancia)
+1. Descarga [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (o el paquete portable `lastz-companion.zip`).
+2. Ejecuta el instalador — instala en `%LOCALAPPDATA%\Programs\lastz-companion` y crea accesos directos en el Escritorio y Menú Inicio con el ícono oficial.
+3. Abre **Last Z** (`Survival.exe`) y luego abre **lastz-companion**:
+   - El watchdog interno detecta el juego y arranca el worker automáticamente.
+   - Cambia el idioma de la interfaz en 1 clic desde **`🌐 EN / ES / Auto`** en la barra superior.
+   - Abre **Configuración / Settings** en la barra inferior para ajustar chatbot, LLM local, `heal_speedup` y `donate_gold_cap` (`0` diamantes/día por defecto para F2P).
 
-## Instalador de un click
+> **Antivirus / SmartScreen**: el ejecutable está firmado digitalmente, pero la inyección Frida puede activar avisos heurísticos la primera vez. Si aparece SmartScreen, usa `INICIAR.bat` o haz clic en *Más información → Ejecutar de todas formas*.
 
-1. Clona o descarga el repo:
+---
+
+## Opción 2 — Desde código fuente (desarrolladores)
+
+### Requisitos
+- **Windows 10/11** + **Python 3.10+** en PATH (`winget install Python.Python.3.13`)
+- **Last Z abierto** (`Survival.exe`)
+- Opcional: **LM Studio** con el modelo `qwen/qwen3.5-9b` para el chatbot LLM y el comando `do`
+
+### Instalador `install.bat`
+1. Clona el repositorio:
    ```bash
    git clone https://github.com/tremolgraterol/lastz-companion.git
    ```
-2. **Doble click en `install.bat`** — el script hace solo:
-   - `[1/4]` Verifica que Python existe (si no, te dice cómo instalarlo)
-   - `[2/4]` `pip install frida` (la única dependencia real)
-   - `[3/4]` Pregunta si quieres auto-arranque con Windows → crea
-     `lastz_auto_bot.lnk` en `shell:startup` + Run key `LastZAutoBot`,
-     ambos apuntando a `pythonw -u bot\auto_bot.py` (sin ventana)
-   - `[4/4]` Si el juego está abierto, corre `status` de prueba
+2. **Doble click en `install.bat`** — instala Python si falta, instala `frida`, ofrece auto-arranque en sesión de usuario (`HKCU Run` + `shell:startup`) y prueba la conexión.
 
-## Instalación manual
-
+### Instalación manual
 ```bash
 pip install frida
-```
-
-Eso es todo. El agente Frida (`bot/agent/agent.js`) ya viene compilado en el
-repo — solo necesitas Node/frida-compile si quieres *modificarlo*.
-
-## Auto-arranque con Windows (opcional)
-
-Si dijiste que sí en el instalador, ya está (dos vías: acceso directo en
-`shell:startup` + Run key `HKCU\...\Run\LastZAutoBot`). Manualmente:
-
-1. `Win+R` → `shell:startup` → Enter
-2. Crea un **acceso directo** que apunte a:
-   `C:\Python313\pythonw.exe -u "C:\...\bot\auto_bot.py"`
-   (ajusta las rutas — `pythonw` = Python sin ventana)
-
-Efecto: al iniciar sesión, `auto_bot` vigila en segundo plano; al abrir el
-juego, el `watch` arranca solo; al cerrarlo, se detiene.
-
-> ⚠️ **No uses `auto_bot.vbs`**: Windows 11 26H2+ depreca VBScript —
-> `wscript` en el arranque muere sin rastro (evento
-> `VBScriptDeprecationAlert`). Las vías actuales apuntan directo a
-> `pythonw.exe` — ya no hace falta el wrapper.
-
-## Verificar que funciona
-
-Con el juego abierto:
-
-```bash
 cd bot
-python -u lastz_agent.py status
+python -u lastz_agent.py status   # probar conexión
+python -u dashboard.py            # abrir el panel gráfico
 ```
 
-Deberías ver algo como `donaciones_restantes=5/20 | mails=0 | recommend=...`
+El agente Frida (`bot/agent/agent.js`) ya viene compilado en el repo — solo necesitas Node / `frida-compile` si modificas `bot/agent/index.ts`.
 
 ## Problemas comunes
 
 | Síntoma | Causa / solución |
 |---------|------------------|
-| `python` no reconocido | Reinstala Python marcando "Add to PATH", o `winget install Python.Python.3.13` |
+| `python` no reconocido | Reinstala Python marcando "Add to PATH", o usa `lastz-companion-setup.exe` |
 | `No encuentro Survival.exe` | El juego no está abierto — ábrelo primero |
 | `ERR timeout` / sin respuesta | El juego reseteó su Lua (relogin) — el agente se auto-recupera; reintenta |
-| Comandos no hacen nada | Solo **un** proceso puede usar el canal a la vez — cierra otros `watch`/`exec` activos |
-| Frida no attacha | Ejecuta la terminal sin restricciones; algunos AV bloquean la inyección |
+| Comandos CLI no responden | Solo **un** proceso puede usar `%TEMP%\lastz_bot_cmd_v10.lua` a la vez — cierra otros `watch`/`exec` activos |
+| Frida no attacha | Algunos antivirus bloquean la inyección — añade la carpeta a exclusiones |

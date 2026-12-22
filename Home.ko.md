@@ -2,57 +2,41 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (한국어)
+# lastz-companion — Wiki (한국어 · v1.0.8)
 
-**Last Z: Survival Shooter** 코파일럿: 루틴 봇, 연맹 도구, 로컬 LLM
-챗봇 — 게임 프로세스 내 라이브 Lua 인젝션. 클릭 없음, 매크로 없음,
-OCR 없음.
+**Last Z: Survival Shooter** 코파일럿: 일일 루틴 봇, SQLite 연맹 리포트 대시보드, 로컬 LLM 챗봇. 실시간 Lua 인젝션으로 동작하며 클릭·매크로·OCR이 필요 없습니다.
 
-<sub>팬 프로젝트, 무제휴 — 게임 에셋 미사용.</sub>
+<sub>팬 프로젝트(비공식) — 게임 에셋을 사용하지 않습니다.</sub>
 
-🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] ·
-[[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] ·
-[[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] ·
-**한국어** · [[Home.ja|]] · [[Home.zh-CN|]]
+🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] · [[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] · [[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] · **한국어** · [[Home.ja|日本語]] · [[Home.zh-CN|简体中文]]
 
-## 빠른 설치 (원클릭)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+</p>
 
-**필요**: Windows 10/11 + 실행 중인 게임 클라이언트 (Survival.exe).
+## 빠른 시작 (v1.0.8)
 
-1. ZIP 다운로드: 저장소의 초록색 **Code → Download ZIP**, 압축 해제
-2. `install.bat` **더블클릭** — Python 없으면 자동 설치(`winget`),
-   의존성 설치, 자동 시작 여부 질문
-3. 게임 실행 상태에서:
+1. [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (또는 `lastz-companion.zip`) 다운로드 — **Python 불필요**.
+2. 설치 후 `Survival.exe`가 실행된 상태에서 **lastz-companion**을 엽니다.
+3. 상단 **`🌐 EN / ES / Auto`**로 1클릭 언어 전환, 하단 **Settings**에서 세부 설정 (`donate_gold_cap` 기본값 **`0`** 다이아/일).
 
-```bash
-cd bot
-python -u lastz_agent.py daily    # 전체 루틴
-python -u lastz_agent.py watch    # 자율 데몬
-```
+## 주요 기능
 
-## 기능
-
-| 명령어 | 설명 |
-|--------|------|
-| `daily` | 전체 루틴: 테크 기부, 연맹 지원, 우편, 퀘스트, VIP, 패스, 레이더, 자원 + 연료 수집 |
-| `watch` | 게임 열린 동안 자율: 멤버 지원, 보상 수령, 병원 치료, 팝업 닫기 |
-| 챗봇 | 연맹 채팅에서 게임 질문 답변 |
-| 뉴스 | 공식 공지 + 기프트 코드 게시판에 ~8분마다 |
-| VS 브리핑 | 매일 VS Duel 알림 |
-| `say`/`chat` | 채팅 읽기 및 메시지 보내기 |
+| 기능 | 설명 |
+|------|------|
+| **`daily`** | 일일 루틴: 기술 기부, 연맹 지원, 우편(18그룹), 퀘스트, VIP, 배틀패스, 레이더, 자원·연료 수확 |
+| **`watch`** | 24/7 데몬: 지원, 레이더, 우편, 선물, 병원 분할 치료, 보상 팝업 닫기, 공식 뉴스 & 기프트 코드, 공격 경보 |
+| **`dashboard`** | 데스크톱 패널 (`lastz-companion.exe`): Status, Activity, **Reports** (전투력, 처치수, 주간/일간 기여도, HQ, 등급, VS + **ISO 주차 선택기** & **CSV 내보내기**), Logs |
+| **`chatbot`** | 연맹 + R4/R5 채팅 로컬 LLM (`LM Studio`) 응답 + 일일 VS 브리핑 |
+| **`do`** | 자연어 → 게임 내 Lua 실행 (`bot/game_api.md`) |
 
 ## 상세 페이지
 
-심화 문서는 스페인어 / 영어로 유지:
-
-- [[Instalación]] · [[Comandos]] · [[FAQ]]
-- [[Cómo funciona]] · [[API interna]] · [[El comando do]] · [[Chatbot]]
-- [[Hospital]] · [[Observador de presencia]] · [[Ranking y baremo]] · [[Roadmap]]
-- [README (한국어)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.ko.md)
+- [[Instalación]] · [[Comandos]] · [[FAQ]] · [[Cómo funciona]] · [[API interna]] · [[Hospital]] · [[Ranking y baremo]] · [[Roadmap]]
+- [README (한국어)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.ko.md) · [Docs Site](https://tremolgraterol.github.io/lastz-companion/#/README.ko.md)
 
 ## 제작자
 
-**[0mG]Tr3w0L** — **OMEGA** 연맹 R4, zone #789.
+**[0mG]Tr3w0L** — **OMEGA** R4 (전구 #789)
 
-> ⚠️ 온라인 게임 자동화는 이용약관 위반일 수 있습니다 —
-> 본인 책임 하에 사용하세요.
+> ⚠️ 온라인 게임 자동화는 이용약관(ToS)에 위배될 수 있습니다 — 사용 책임은 본인에게 있습니다.

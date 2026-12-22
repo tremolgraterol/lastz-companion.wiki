@@ -2,57 +2,41 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (Bahasa Indonesia)
+# lastz-companion — Wiki (Indonesia · v1.0.8)
 
-Copilot untuk **Last Z: Survival Shooter**: bot rutinitas, alat aliansi
-dan chatbot LLM lokal — via injeksi Lua dalam proses game. Tanpa klik,
-tanpa makro, tanpa OCR.
+Kopilot kamu untuk **Last Z: Survival Shooter**: bot rutinitas, panel desktop dengan laporan aliansi SQLite, dan chatbot LLM lokal lewat injeksi Lua langsung — tanpa klik, tanpa makro, tanpa OCR.
 
-<sub>Proyek fan, tanpa afiliasi — tanpa aset game.</sub>
+<sub>Proyek penggemar, tidak berafiliasi — tanpa aset game.</sub>
 
-🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] ·
-[[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · **Indonesia** ·
-[[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] ·
-[[Home.ko|한국어]] · [[Home.ja|]] · [[Home.zh-CN|]]
+🌐 [[Home.en|English]] · [[Home|Español]] · [[Home.pt|Português]] · [[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · **Indonesia** · [[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] · [[Home.ko|한국어]] · [[Home.ja|日本語]] · [[Home.zh-CN|简体中文]]
 
-## Instalasi cepat (1 klik)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+</p>
 
-**Syarat**: Windows 10/11 + client game (Survival.exe) terbuka.
+## Mulai Cepat (v1.0.8)
 
-1. Unduh ZIP: tombol hijau **Code → Download ZIP** di repo, ekstrak
-2. **Klik dua kali** `install.bat` — Python terinstal sendiri jika belum
-   ada (`winget`), dependensi dipasang, ditawari autostart
-3. Dengan game terbuka:
+1. Unduh [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (atau `lastz-companion.zip`) — **tanpa perlu Python**.
+2. Instal dan jalankan **lastz-companion** saat `Survival.exe` terbuka.
+3. Ganti bahasa 1 klik di **`🌐 EN / ES / Auto`** bagian atas, atau buka **Settings** (`donate_gold_cap` default **`0`** berlian/hari).
 
-```bash
-cd bot
-python -u lastz_agent.py daily    # rutinitas lengkap
-python -u lastz_agent.py watch    # daemon otonom
-```
+## Fitur Utama
 
-## Fitur
+| Modul | Deskripsi |
+|-------|-----------|
+| **`daily`** | Rutinitas harian: donasi tech, bantu sekutu, surat (18 grup), misi, VIP, battle pass, radar, sumber daya & bahan bakar |
+| **`watch`** | Daemon 24/7: bantuan, radar, surat, hadiah, penyembuhan rumah sakit, tutup popup, berita & kode hadiah, alarm serangan |
+| **`dashboard`** | Panel (`lastz-companion.exe`): Status, Activity, **Reports** (Power, Kills, Kontribusi Mingguan/Harian, HQ, Rank & VS dengan **pemilih minggu ISO** & **Export CSV**), Logs |
+| **`chatbot`** | Chat aliansi + ruang R4/R5 dengan LLM lokal (`LM Studio`) + briefing VS harian |
+| **`do`** | Bahasa alami → eksekusi Lua dari `bot/game_api.md` |
 
-| Perintah | Deskripsi |
-|----------|-----------|
-| `daily` | Rutinitas lengkap: donasi tech, bantu aliansi, mail, quest, VIP, pass, radar, kumpulkan sumber daya + bahan bakar |
-| `watch` | Daemon saat game terbuka: bantu anggota, klaim hadiah, sembuhkan RS, tutup popup |
-| Chatbot | Menjawab pertanyaan game di chat aliansi |
-| Berita | Posting pengumuman + gift code ke papan ~tiap 8 menit |
-| Briefing VS | Pengingat harian VS Duel |
-| `say`/`chat` | Baca dan kirim pesan chat |
+## Halaman Lainnya
 
-## Halaman detail
+- [[Instalación]] · [[Comandos]] · [[FAQ]] · [[Cómo funciona]] · [[API interna]] · [[Hospital]] · [[Ranking y baremo]] · [[Roadmap]]
+- [README (Indonesia)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.id.md) · [Docs Site](https://tremolgraterol.github.io/lastz-companion/#/README.id.md)
 
-Dokumentasi mendalam dalam Spanyol / Inggris:
+## Penulis
 
-- [[Instalación]] · [[Comandos]] · [[FAQ]]
-- [[Cómo funciona]] · [[API interna]] · [[El comando do]] · [[Chatbot]]
-- [[Hospital]] · [[Observador de presencia]] · [[Ranking y baremo]] · [[Roadmap]]
-- [README (Indonesia)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.id.md)
+**[0mG]Tr3w0L** — R4 dari **OMEGA**, zona #789.
 
-## Pembuat
-
-**[0mG]Tr3w0L** — R4 aliansi **OMEGA**, zona #789.
-
-> ⚠️ Mengotomatisasi game online dapat melanggar Ketentuan Layanan —
-> gunakan dengan risiko sendiri.
+> ⚠️ Mengotomatiskan game online dapat melanggar Ketentuan Layanan — gunakan dengan risiko sendiri.

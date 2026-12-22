@@ -2,57 +2,41 @@
   <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/banner.jpeg" width="860" alt="lastz-companion">
 </p>
 
-# lastz-companion — Wiki (Português)
+# lastz-companion — Wiki (Português · v1.0.8)
 
-Seu copiloto para **Last Z: Survival Shooter**: bot de rotinas, ferramentas
-de aliança e chatbot com LLM local — via injeção Lua dentro do processo do
-jogo. Sem cliques, sem macros, sem OCR.
+Seu copiloto para **Last Z: Survival Shooter**: bot de rotinas, painel desktop com relatórios de aliança em SQLite e chatbot com LLM local via injeção Lua ao vivo — sem cliques, sem macros, sem OCR.
 
-<sub>Projeto de fãs, sem afiliação — sem assets do jogo.</sub>
+<sub>Projeto de fãs, sem afiliação — nenhum asset do jogo é usado.</sub>
 
-🌐 [[Home.en|English]] · [[Home|Español]] · **Português** ·
-[[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] ·
-[[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] ·
-[[Home.ko|한국어]] · [[Home.ja|]] · [[Home.zh-CN|]]
+🌐 [[Home.en|English]] · [[Home|Español]] · **Português** · [[Home.vi|Tiếng Việt]] · [[Home.tr|Türkçe]] · [[Home.id|Indonesia]] · [[Home.de|Deutsch]] · [[Home.fr|Français]] · [[Home.ru|Русский]] · [[Home.ko|한국어]] · [[Home.ja|日本語]] · [[Home.zh-CN|简体中文]]
 
-## Instalação rápida (1 clique)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/info.jpeg" width="760" alt="lastz-companion v1.0.8">
+</p>
 
-**Requisitos**: Windows 10/11 + cliente do jogo (Survival.exe) aberto.
+## Início rápido (v1.0.8)
 
-1. Baixe o ZIP: botão verde **Code → Download ZIP** no repo, extraia
-2. **Duplo clique** em `install.bat` — instala Python sozinho se faltar
-   (`winget`), instala dependências e oferece auto-arranque
-3. Com o jogo aberto:
+1. Baixe [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (ou `lastz-companion.zip`) — **sem precisar de Python**.
+2. Instale e abra **lastz-companion** com `Survival.exe` aberto.
+3. Troque o idioma em 1 clique no topo via **`🌐 EN / ES / Auto`**, ou abra **Settings** (`donate_gold_cap` em **`0`** diamantes/dia por padrão).
 
-```bash
-cd bot
-python -u lastz_agent.py daily    # rotina completa
-python -u lastz_agent.py watch    # daemon autônomo
-```
+## Recursos
 
-## O que faz
+| Módulo | Descrição |
+|--------|-----------|
+| **`daily`** | Rotina diária: doações tech, ajuda, correio (18 grupos), missões, VIP, passe, radar, recursos & combustível |
+| **`watch`** | Daemon 24/7: ajudas, radares, correio, presentes, cura hospitalar em lotes, fecha popups, notícias & gift codes, alertas de ataque |
+| **`dashboard`** | Painel (`lastz-companion.exe`): Status, Activity, **Reports** (Poder, Abates, Contribuição semanal/diária, HQ, Cargo & VS com **seletor de semana ISO** e **Exportar CSV**), Logs |
+| **`chatbot`** | Chat da aliança + sala R4/R5 via LLM local (`LM Studio`) + briefing diário do VS |
+| **`do`** | Linguagem natural → execução Lua via `bot/game_api.md` |
 
-| Recurso | Descrição |
-|---------|-----------|
-| `daily` | Rotina completa: doações, ajuda à aliança, correio, quests, VIP, passe, radar, coleta de recursos + combustível |
-| `watch` | Daemon autônomo com o jogo aberto: ajuda membros, coleta recompensas, cura hospital, fecha popups |
-| Chatbot | Responde perguntas do jogo no chat da aliança |
-| Notícias | Publica novidades + gift codes no mural ~cada 8 min |
-| Briefing VS | Lembrete diário do VS Duel no mural |
-| `say`/`chat` | Ler e enviar mensagens no chat |
+## Mais páginas
 
-## Páginas detalhadas
-
-Documentação profunda em espanhol / inglês:
-
-- [[Instalación]] · [[Comandos]] · [[FAQ]]
-- [[Cómo funciona]] · [[API interna]] · [[El comando do]] · [[Chatbot]]
-- [[Hospital]] · [[Observador de presencia]] · [[Ranking y baremo]] · [[Roadmap]]
-- [README (Português)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.pt.md)
+- [[Instalación]] · [[Comandos]] · [[FAQ]] · [[Cómo funciona]] · [[API interna]] · [[Hospital]] · [[Ranking y baremo]] · [[Roadmap]]
+- [README (Português)](https://github.com/tremolgraterol/lastz-companion/blob/main/README.pt.md) · [Docs Site](https://tremolgraterol.github.io/lastz-companion/#/README.pt.md)
 
 ## Autor
 
 **[0mG]Tr3w0L** — R4 da **OMEGA**, zona #789.
 
-> ⚠️ Automatizar um jogo online pode violar os Termos de Serviço —
-> use por sua conta e risco.
+> ⚠️ Automatizar um jogo online pode violar seus Termos de Serviço — use por sua conta e risco.

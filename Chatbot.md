@@ -60,20 +60,23 @@ chat de alianza qué puntúa ese día del Alliance Duel:
 Los textos son **fijos** (tabla `VS_TIPS` en `bot/alliance_data.py`) — un anuncio
 automático no puede arriesgar que el LLM invente un dato.
 
-## Reportes bajo demanda en el chat (R4/R5)
+## Reportes bajo demanda en el chat (`!` + lenguaje natural)
 
-Además de responder preguntas, los oficiales de la alianza (**R4/R5**,
-verificados contra el roster en vivo) pueden pedir reportes resumidos desde el
-propio chat de alianza o de oficiales, sin subir imágenes y sin depender del
-LLM (`bot/reports.py`):
+Además de responder preguntas de guía, `bot/reports.py` permite obtener
+reportes en vivo desde `lastz.db` sin subir imágenes y sin depender del LLM —
+tanto por comandos `!` (también desde tu propia cuenta sin entrar en bucle)
+como por preguntas naturales claras de otros miembros (ej. *"So, if I want
+today's duel rankings?"*, *"¿cómo va el duelo de hoy?"*):
 
-- `!reporte` / `!report` — resumen general (top, sin aporte, bajas, inactivos)
-- `!top [N]` · `!vs [N]` — mejores por Score ponderado o ranking VS semanal
-- `!sinaporte` / `!nooutput` — conectados con aporte nulo o mínimo
-- `!bajas` / `!loss` — caídas de poder (distingue guerra/kills vs abandono)
-- `!inactivos` / `!inactive` — ≥2 días sin conectar
-- `!jugador <nombre>` / `!player <nombre>` — ficha individual
-- `!comandos` / `!cmds` — lista rápida de comandos
+- `!duelo` / `!duel` / `!vs hoy` / `!vs today` `[N]` — ranking del duelo de **hoy** (equipo vs rival + top del día; público en modo auto)
+- `!vs [N]` — ranking VS **semanal** (público en modo auto)
+- `!reporte` / `!report` — resumen general (solo R4/R5 y `me`)
+- `!top [N]` — mejores por Score ponderado (solo R4/R5 y `me`)
+- `!sinaporte` / `!nooutput` — conectados con aporte nulo o mínimo (solo R4/R5 y `me`)
+- `!bajas` / `!loss` — caídas de poder: guerra/kills vs abandono (solo R4/R5 y `me`)
+- `!inactivos` / `!inactive` — ≥2 días sin conectar (solo R4/R5 y `me`)
+- `!jugador <nombre>` / `!player <nombre>` — ficha individual (solo R4/R5 y `me`)
+- `!comandos` / `!cmds` — lista rápida de comandos (solo R4/R5 y `me`)
 
 Ver detalle completo en [[Ranking y baremo]].
 

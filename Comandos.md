@@ -44,23 +44,26 @@ python -u lastz_agent.py <comando>
 | `vote "<pregunta>" "<opt1;opt2>" [horas]` | Crea una votación en el chat de alianza |
 | `chatbot [--auto]` | Alias de `watch` en modo solo-vigilancia de chats |
 
-## Disparadores en el chat (solo R4/R5)
+## Disparadores en el chat (`!` y lenguaje natural)
 
-Mientras `watch` está activo, cualquier oficial **R4/R5** puede escribir estos
-comandos directamente en el chat de alianza o en la sala R4/R5 (funcionan sin
-LM Studio y dividen las respuestas en bloques compactos ≤240 caracteres):
+Mientras `watch` está activo, los reportes se pueden invocar con comandos `!`
+(incluyendo desde tu propia cuenta `me`, sin bucle y sin cooldown) o mediante
+preguntas naturales claras de otros miembros (ej. *"So, if I want today's duel
+rankings?"* o *"¿cómo va el duelo de hoy?"*). Funcionan sin LM Studio y dividen
+las respuestas en bloques compactos ≤255 caracteres:
 
-| Comando (ES / EN) | Qué devuelve |
-|-------------------|--------------|
-| `!reporte` / `!report` | Resumen ejecutivo semanal (top, sin aporte, bajas, inactivos) |
-| `!top [N]` | Top N jugadores por Score ponderado por actividad |
-| `!vs [N]` | Top N en VS semanal |
-| `!sinaporte` / `!nooutput` | Conectados con poco o nulo aporte medible |
-| `!bajas` / `!poder` / `!loss` | Pérdidas de poder (`guerra` si hubo kills vs `abandono`) |
-| `!inactivos` / `!inactive` | Jugadores con ≥2 días sin conectar |
-| `!jugador <nombre>` / `!player <nombre>` | Ficha individual (estado, score, horas, ΔPoder, ΔKills, VS, off) |
-| `!comandos` / `!cmds` | Lista rápida de triggers disponibles |
-| `!bot <pregunta>` | Fuerza consulta directa al chatbot |
+| Comando (ES / EN) | Acceso | Qué devuelve |
+|-------------------|--------|--------------|
+| `!duelo` / `!duel` / `!vs hoy` / `!vs today` `[N]` | Todos (auto) / R4-R5 | Ranking del duelo de **hoy** (tema + marcador equipo vs rival + Top N) |
+| `!vs [N]` / `!vs sem` / `!vs week` | Todos (auto) / R4-R5 | Top N en VS **semanal** |
+| `!reporte` / `!report` | Solo R4/R5 y `me` | Resumen ejecutivo semanal (top, sin aporte, bajas, inactivos) |
+| `!top [N]` | Solo R4/R5 y `me` | Top N jugadores por Score ponderado por actividad |
+| `!sinaporte` / `!nooutput` | Solo R4/R5 y `me` | Conectados con poco o nulo aporte medible |
+| `!bajas` / `!poder` / `!loss` | Solo R4/R5 y `me` | Pérdidas de poder (`guerra` si hubo kills vs `abandono`) |
+| `!inactivos` / `!inactive` | Solo R4/R5 y `me` | Jugadores con ≥2 días sin conectar |
+| `!jugador <nombre>` / `!player <nombre>` | Solo R4/R5 y `me` | Ficha individual (estado, score, horas, ΔPoder, ΔKills, VS, off) |
+| `!comandos` / `!cmds` | Solo R4/R5 y `me` | Lista rápida de triggers disponibles |
+| `!bot <pregunta>` | Solo `me` | Fuerza consulta directa al chatbot |
 
 Ver [[Ranking y baremo]] para las reglas de cálculo del Score y estados.
 

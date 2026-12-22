@@ -17,7 +17,7 @@
 > **Notas para un PC limpio / Sandbox**:
 > - **LM Studio es opcional**: toda la automatización, alertas, presencia, informes y respuestas rápidas del KB funcionan sin instalar nada adicional. Instala **LM Studio** solo si quieres chat libre con IA local (`qwen/qwen3.5-9b`).
 > - **Mismo nivel de permisos**: ejecuta `Survival.exe` y `lastz-companion.exe` con el mismo nivel de usuario (si abres el juego como Administrador, Frida no podrá adjuntarse desde un proceso normal).
-> - **Antivirus / SmartScreen**: el instalador no cuenta con certificado comercial de firma digital y la inyección Frida puede activar avisos heurísticos la primera vez. Haz clic en *Más información → Ejecutar de todas formas* (o agrega la carpeta a exclusiones de Windows Defender si lo bloquea).
+> - **Antivirus / SmartScreen**: los binarios publicados en GitHub Releases (`lastz-companion.exe` y `lastz-companion-setup.exe`) están **firmados digitalmente con Authenticode y escaneados contra malware vía SignPath**. Aun así, una versión recién lanzada o la heurística de inyección Frida pueden activar un aviso la primera vez — haz clic en *Más información → Ejecutar de todas formas* (o agrega la carpeta a exclusiones de Windows Defender si lo bloquea).
 
 ---
 

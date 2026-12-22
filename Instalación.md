@@ -1,15 +1,23 @@
 # Instalación
 
-## Opción 1 — Instalador Windows (recomendado, sin Python)
+## Opción 1 — Instalador Windows (recomendado, cero requisitos)
 
 1. Descarga [`lastz-companion-setup.exe`](https://github.com/tremolgraterol/lastz-companion/releases/latest) (o el paquete portable `lastz-companion.zip`).
-2. Ejecuta el instalador — instala en `%LOCALAPPDATA%\Programs\lastz-companion` y crea accesos directos en el Escritorio y Menú Inicio con el ícono oficial.
+   - Ya empaqueta **Python 3.13, Frida, SQLite, Tkinter y `agent.js`** — no necesitas instalar Python, Node ni Git en un PC limpio.
+2. Ejecuta el instalador:
+   - Instala en `%LOCALAPPDATA%\Programs\lastz-companion` (sin pedir permisos de Administrador).
+   - Incluye opción **Start with Windows** (auto-arranque en sesión de usuario, limpiado también por el desinstalador).
+   - Al actualizar sobre una versión anterior, **cierra la instancia abierta automáticamente** y **conserva tu `config.json`, `config.local.json` y `ranking\lastz.db`**.
+   - Crea accesos directos en el Escritorio y Menú Inicio con el ícono oficial.
 3. Abre **Last Z** (`Survival.exe`) y luego abre **lastz-companion**:
    - El watchdog interno detecta el juego y arranca el worker automáticamente.
    - Cambia el idioma de la interfaz en 1 clic desde **`🌐 EN / ES / Auto`** en la barra superior.
    - Abre **Configuración / Settings** en la barra inferior para ajustar chatbot, LLM local, `heal_speedup` y `donate_gold_cap` (`0` diamantes/día por defecto para F2P).
 
-> **Antivirus / SmartScreen**: el ejecutable está firmado digitalmente, pero la inyección Frida puede activar avisos heurísticos la primera vez. Si aparece SmartScreen, usa `INICIAR.bat` o haz clic en *Más información → Ejecutar de todas formas*.
+> **Notas para un PC limpio / Sandbox**:
+> - **LM Studio es opcional**: toda la automatización, alertas, presencia, informes y respuestas rápidas del KB funcionan sin instalar nada adicional. Instala **LM Studio** solo si quieres chat libre con IA local (`qwen/qwen3.5-9b`).
+> - **Mismo nivel de permisos**: ejecuta `Survival.exe` y `lastz-companion.exe` con el mismo nivel de usuario (si abres el juego como Administrador, Frida no podrá adjuntarse desde un proceso normal).
+> - **Antivirus / SmartScreen**: el instalador no cuenta con certificado comercial de firma digital y la inyección Frida puede activar avisos heurísticos la primera vez. Haz clic en *Más información → Ejecutar de todas formas* (o agrega la carpeta a exclusiones de Windows Defender si lo bloquea).
 
 ---
 

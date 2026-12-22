@@ -1,18 +1,23 @@
-# Ranking, Informes y Baremo (v1.0.8)
+# Ranking, Informes y Baremo
 
-El sistema combina captura automática en **SQLite (`ranking/lastz.db`)**, visualización en vivo en la pestaña **Informes / Reports** del dashboard y scripts semanales para oficiales (`ranking/informe_domingo.py` y `ranking/vrtx.py`).
+El sistema combina captura automática en **SQLite (`ranking/lastz.db`)**, seguimiento general en vivo en la pestaña **Informes / Reports** del dashboard y scripts semanales para oficiales (`ranking/informe_domingo.py` y `ranking/vrtx.py`).
 
 ## Pestaña Informes / Reports en el Dashboard (automático)
 
-Desde **v1.0.8**, el `watch` guarda automáticamente cada ~30 min:
-- **Métricas de miembros** (`member_metrics` en `lastz.db` + CSVs diarios): **Poder, Matanzas, Contribución semanal, Contribución diaria, Nivel HQ, Rango y Días offline**.
-- **Puntos VS diarios/semanales** (`vs_snapshots` en `lastz.db` + `ranking/vs/<YYYY-Www>/`).
+El `watch` guarda automáticamente en `ranking/lastz.db`:
+- **Snapshots diarios de miembros** (`member_metrics`, por `uid`): **Poder, Matanzas, Contribución semanal/diaria, Nivel HQ, Rango y Días offline** — lo que permite calcular **deltas reales (`ΔPoder`, `ΔKills`)** inmunes a cambios de nombre y proteger a miembros **Nuevos**.
+- **Presencia semanal** (`presence_events`): **Horas conectadas** y **sesiones** por semana ISO.
+- **Puntos VS diarios/semanales y acumulados 4 semanas** (`vs_snapshots` + `ranking/vs/<YYYY-Www>/`).
 
-En la pestaña **Informes / Reports** del panel puedes:
-- Ver los 10 datos clave de cada miembro (`# | Jugador | Rango | HQ | Poder | Matanzas | Contrib. sem | Contrib. hoy | VS sem | Off`).
-- Cambiar entre **cualquier semana ISO guardada** (`2026-W52`, `2026-W51`, ...).
-- Buscar por nombre, ocultar granjas y ordenar por cualquier columna.
-- Hacer clic en **Exportar CSV** para generar `ranking/reporte_<semana>.csv` listo para Excel/Sheets.
+En una sola tabla limpia (`# | Jugador | Rango | HQ | Estado | Score | Horas | ΔPoder | ΔKills | Contrib. | VS sem | Off`) puedes:
+- Evaluar el **Score general (`0–100`) ponderado por actividad efectiva**: las granjas quedan fuera de la curva de percentiles y **conectarse sin producir suma `0` puntos** (`actividad × producción/100`), respondiendo directamente a *«te conectas, ¿pero qué hiciste?»*.
+- Filtrar en 1 clic por **`Filtro:`**:
+  - **Todos** (vista general)
+  - **Sin aporte** (jugadores que se conectan pero no aportan VS, contribución ni kills)
+  - **Pérdida de poder** (muestra el total perdido de la alianza y distingue **Guerra / quemado** vs **Abandono**)
+  - **Élite / Activos**, **Inactivos** y **Nuevos**
+- Cambiar entre **cualquier semana ISO guardada** (`2026-W52`, `2026-W51`, ...), buscar por nombre, ocultar granjas y ordenar por cualquier columna.
+- Hacer clic en **Exportar CSV** para generar `ranking/reporte_<semana>.csv` con el desglose completo (incluyendo `poder_antes/ahora`, `kills_antes/ahora`, `sesiones`, `VS 4sem`, `score` general y `score_hq`).
 
 ## `rank` — exportación manual sin OCR
 

@@ -63,6 +63,7 @@ las respuestas en bloques compactos ≤255 caracteres:
 | `!bajas` / `!poder` / `!loss` | Solo R4/R5 y `me` | Pérdidas de poder (`guerra` si hubo kills vs `abandono`) |
 | `!inactivos` / `!inactive` | Solo R4/R5 y `me` | Jugadores con ≥2 días sin conectar |
 | `!jugador <nombre>` / `!player <nombre>` | Solo R4/R5 y `me` | Ficha individual (estado, score, horas, ΔPoder, ΔKills, VS, off) |
+| `!metodo` / `!formula` / `!method` | Solo R4/R5 y `me` | Fórmula exacta del Score 0–100 y qué mide cada ranking (`top`, `vs`, `duelo`) |
 | `!comandos` / `!cmds` | Solo R4/R5 y `me` | Lista rápida de triggers disponibles |
 | `!bot <pregunta>` | Solo `me` | Fuerza consulta directa al chatbot |
 

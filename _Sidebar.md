@@ -15,6 +15,7 @@
 - [[Hospital]]
 - [[Observador de presencia]]
 - [[Ranking y baremo]]
+- [[Scoring and Reports]] (EN)
 
 **Proyecto**
 - [[Roadmap]]

@@ -31,6 +31,7 @@ python -u lastz_agent.py <comando>
 | Comando | Qué hace |
 |---------|----------|
 | `rank [dir]` | Exporta las 4 tablas del ranking (poder, matanzas, contrib. diaria, semanal) + roster a `ranking/historial/<fecha>/` — datos exactos del servidor |
+| `tech` | Asesor privado de tecnología: lee tus 21 ramas personales en memoria (`ScienceTemplateManager`) y recomienda qué priorizar hoy (miércoles badges vs resto de días) |
 | `presencia` | Informe del observador de conexiones: histograma 24h, matriz día×franja, solapamiento contigo, minutos por miembro |
 
 ## Chat y anuncios

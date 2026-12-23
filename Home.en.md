@@ -41,6 +41,6 @@ Or from source: double-click `install.bat` and run `python -u bot/lastz_agent.py
 
 ## Author
 
-**[0mG]Tr3w0L** — R4 of **OMEGA**, zone #789.
+Open-source community project (**MIT**).
 
 > ⚠️ Automating an online game may violate its Terms of Service. Use at your own risk.

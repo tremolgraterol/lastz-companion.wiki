@@ -10,9 +10,9 @@ Log append-only: `ranking/presencia_log.csv`
 
 ```csv
 ts,uid,nombre,evento
-2026-12-18T05:00:18,1820742...0789,Tr3w0L,base
-2026-12-18T04:56:53,1318158...0789,Minmini,conecto
-2026-12-18T04:56:53,1752038...0789,Arci,desconecto
+2026-12-18T05:00:18,1000001...0101,PlayerA,base
+2026-12-18T04:56:53,1000002...0101,PlayerB,conecto
+2026-12-18T04:56:53,1000003...0101,PlayerC,desconecto
 ```
 
 Eventos: `conecto`, `desconecto`, `base` (estaba online cuando arrancó el

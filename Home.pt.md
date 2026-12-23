@@ -37,6 +37,6 @@ Seu copiloto para **Last Z: Survival Shooter**: bot de rotinas, painel desktop c
 
 ## Autor
 
-**[0mG]Tr3w0L** — R4 da **OMEGA**, zona #789.
+Projeto comunitário de código aberto (**MIT**).
 
 > ⚠️ Automatizar um jogo online pode violar seus Termos de Serviço — use por sua conta e risco.

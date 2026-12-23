@@ -37,6 +37,6 @@ Trợ lý cho **Last Z: Survival Shooter**: bot tự động hóa hằng ngày, 
 
 ## Tác giả
 
-**[0mG]Tr3w0L** — R4 của **OMEGA**, khu vực #789.
+Dự án cộng đồng mã nguồn mở (**MIT**).
 
 > ⚠️ Tự động hóa game trực tuyến có thể vi phạm Điều khoản Dịch vụ (ToS) — tự chịu trách nhiệm khi sử dụng.

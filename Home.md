@@ -61,11 +61,7 @@ Tu copiloto para **Last Z: Survival Shooter**: bot de rutinas, panel de escritor
 
 ## Autor
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/tremolgraterol/lastz-companion/perfil.png" width="160" alt="Tr3w0L — OMEGA">
-</p>
-
-**[0mG]Tr3w0L** — R4 de **OMEGA**, zona de batalla #789.
+Proyecto comunitario de código abierto (**MIT**).
 
 > ⚠️ Automatizar un juego online puede violar sus Términos de Servicio.
 > Este proyecto busca **reducir clics repetitivos y ayudar a los oficiales a gestionar su alianza** — úsalo bajo tu responsabilidad.

@@ -37,6 +37,6 @@ Dein Copilot für **Last Z: Survival Shooter**: Routine-Bot, Desktop-Panel mit S
 
 ## Autor
 
-**[0mG]Tr3w0L** — R4 von **OMEGA**, Zone #789.
+Open-Source-Community-Projekt (**MIT**).
 
 > ⚠️ Das Automatisieren eines Online-Spiels kann gegen dessen Nutzungsbedingungen verstoßen — Nutzung auf eigene Gefahr.

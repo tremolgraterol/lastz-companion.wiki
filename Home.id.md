@@ -37,6 +37,6 @@ Kopilot kamu untuk **Last Z: Survival Shooter**: bot rutinitas, panel desktop de
 
 ## Penulis
 
-**[0mG]Tr3w0L** — R4 dari **OMEGA**, zona #789.
+Proyek komunitas sumber terbuka (**MIT**).
 
 > ⚠️ Mengotomatiskan game online dapat melanggar Ketentuan Layanan — gunakan dengan risiko sendiri.

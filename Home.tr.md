@@ -37,6 +37,6 @@
 
 ## Geliştirici
 
-**[0mG]Tr3w0L** — **OMEGA** R4, bölge #789.
+Açık kaynaklı topluluk projesi (**MIT**).
 
 > ⚠️ Bir çevrimiçi oyunu otomatikleştirmek Hizmet Şartlarını ihlal edebilir — kullanım sorumluluğu size aittir.

@@ -107,12 +107,35 @@ Cuando un jugador (no nuevo, con corte base) presenta `ΔPoder < 0`:
 
 ---
 
-## 6. Pestaña Informes / Reports en el Dashboard
+## 6. Panel Estado (`Status`), Informes (`Reports`), Ficha y Ex-miembros (`v1.0.22–v1.0.28`)
 
-En una sola tabla (`# | Jugador | Rango | HQ | Estado | Score | Horas | Poder (+Δ) | Matanzas (+Δ) | Contrib. | VS sem | Off`) puedes:
-- Filtrar en 1 clic por **Todos**, **Sin aporte**, **Pérdida de poder**, **Élite / Activos**, **Inactivos** o **Nuevos**.
-- Cambiar entre cualquier **semana ISO guardada** (`2026-W52`, `2026-W51`, ...), buscar por nombre, ocultar granjas y ordenar por cualquier columna.
-- **Exportar CSV** (`ranking/reporte_<semana>.csv`) con el desglose completo, incluyendo `poder_antes/ahora`, `kills_antes/ahora`, `sesiones`, `VS 4sem`, `score` general y el indicador complementario **`score_hq`** (`(pts_kills + pts_vs4w + pts_vs1w + pts_contrib) × HQ`, normalizado `0–100`) para comparativas por nivel de HQ.
+### 6.1 Pestaña Estado — KPIs internos y Duelo VS en vivo
+- **6 tarjetas KPI dentro de tu alianza (`#pos / N` + barra proporcional):** `VS Hoy`, `VS Semana`, `Score General`, `Poder`, `Matanzas` y `Contribución`, calculados estrictamente respecto al roster interno de la alianza (no ranking global del servidor).
+- **Duelo VS de hoy en vivo:** barra comparativa (`[TAG] X vs Rival Y`), ventaja/desventaja y Top 5 diario de la alianza (con manejo correcto del cambio de día UTC/hora del juego y reinicios diarios).
+- **Salud de la alianza + eventos en vivo:** mosaico clickable (`Élite`, `Eficiente`, `Activo`, `Sin aporte`, `Inactivo`, `−Poder`) que abre directamente la pestaña **Informes** filtrada, junto al feed en vivo de acciones del `watch`.
+
+### 6.2 Pestaña Informes — Tabla unificada y columna `Alianza` siempre visible
+Columnas: `# | Jugador | Alianza | Rango | HQ | Estado | Score | Horas | Poder (+Δ) | Matanzas (+Δ) | Contrib. | VS sem | Off`.
+- **Barra KPI clickable:** píldoras con conteos en vivo para filtrar en 1 clic (`Todos`, `Élite`, `Eficiente`, `Activo`, `Medio`, `Nuevo`, `Sin aporte`, `Inactivo`, `−Poder`, `Granjas`, `Ex-miembros`).
+- **Columna `Alianza` siempre visible:** muestra el `[TAG]` de tu alianza en los miembros activos y el destino real en vivo (`[TAG]`, `Sin alianza`, `Baneado` o `—`) en los ex-miembros.
+- **Ordenar y buscar por alianza:** haz clic en la cabecera **`Alianza`** para agrupar por tag; escribe en **`Buscar:`** un nombre, un tag de alianza, un nombre de alianza o un nombre nuevo (*rename*) para filtrar activos y ex-miembros al vuelo.
+- **Exportar CSV:** genera `ranking/reporte_<semana>.csv` (incluye `alianza`, `poder_antes/ahora`, `kills_antes/ahora`, `sesiones`, `VS 4sem`, `score` general y el indicador complementario **`score_hq`**) o `ranking/ex_miembros_<semana>.csv` cuando el filtro **`Ex-miembros`** está activo.
+
+### 6.3 Ficha detallada del jugador y copia en 1 clic
+Disponible tanto en **Informes** como en **Actividad**:
+- **Doble clic** o tecla **`Enter`** sobre cualquier jugador (activo o ex-miembro) abre la **Ficha del jugador**:
+  - Cabecera con Rango, HQ, Estado, UID numérico y, en ex-miembros, un banner dorado **`📍 Ahora en:`** con su alianza actual, rango, HQ, poder, servidor y detección de cambio de nombre (`renombrado → NuevoNombre`).
+  - 6 tarjetas KPI (`Score`, `Horas`, `Poder`, `Matanzas`, `Contrib.`, `VS sem`).
+  - Dos tablas históricas lado a lado: **Historial de métricas** (Poder, Matanzas y Contribución diarios) e **Historial de Duelo VS** (Fecha, Tema, Score y Posición).
+- **Menú contextual y portapapeles:** clic derecho en cualquier fila (o botones inferiores de la Ficha) para **Copiar nombre** (clave para nicks Unicode/CJK), **Copiar ficha** (resumen en 1 línea) o **Copiar historial**; pulsar **`Ctrl+C`** en la fila seleccionada copia el nombre exacto al instante.
+
+### 6.4 Conservación de ex-miembros y rastreo de ubicación actual
+- **Sin pérdida de datos ni distorsión del Score:** quienes salen o cambian de alianza se conservan en SQLite (`db.former_members`) con su último snapshot (`Rango`, `HQ`, `Poder`, `Matanzas`, `Contrib.`, `VS` de su última semana y fecha de última vista), excluidos de las curvas de miembros activos.
+- **Consulta suave en vivo (`get.new.user.info`):** para ex-miembros con `uid` numérico real, el `watch` consulta **como máximo 1 UID desactualizado por ciclo (~45 s)** y guarda la caché **12 horas** en `former_locations` (sin ráfagas; la tabla se actualiza sola al llegar datos). También existe comando CLI bajo demanda:
+  ```bash
+  python -u bot/lastz_agent.py exloc [max_n] [--all]
+  ```
+- **Límite en registros históricos antiguos (`csv:`):** los registros importados de archivos OCR/CSV antiguos sin UID numérico conservan su historial pero muestran `—` en `Alianza` (todas las salidas registradas en vivo vía Frida sí tienen UID real).
 
 ---
 
@@ -129,7 +152,7 @@ Sin exportar imágenes y sin usar LLM, puedes invocar reportes con `!` (o en el 
 | `!sinaporte` / `!nooutput` | Solo R4/R5 y `me` | Jugadores conectados con ~0 producción + horas online |
 | `!bajas` / `!poder` / `!loss` | Solo R4/R5 y `me` | Pérdida de poder total + desglose **Guerra** vs **Abandono** |
 | `!inactivos` / `!inactive` | Solo R4/R5 y `me` | Jugadores inactivos con días offline |
-| `!jugador` / `!player` `<nombre>` | Solo R4/R5 y `me` | Ficha en 1 línea (Rango, HQ, Estado, Score, Horas, Poder/Δ, Kills/Δ, Contrib, VS, Off) |
+| `!jugador` / `!player` `<nombre>` | Solo R4/R5 y `me` | Ficha en 1 línea (Rango, HQ, Estado, Score, Horas, Poder/Δ, Kills/Δ, Contrib, VS, Off). Si ya salió de la alianza, consulta el **histórico de ex-miembros** e incluye destino actual (`→ [TAG]` / `→ Sin alianza`) |
 | `!metodo` / `!formula` / `!method` | Solo R4/R5 y `me` | Fórmula exacta del Score 0–100 y qué mide cada ranking |
 | `!comandos` / `!cmds` | Solo R4/R5 y `me` | Lista rápida de comandos disponibles |
 

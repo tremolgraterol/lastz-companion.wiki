@@ -39,7 +39,7 @@ Tu copiloto para **Last Z: Survival Shooter**: bot de rutinas, panel de escritor
 | [[Chatbot]] | Conocimiento (`game_knowledge.md`), RAG/filtros multilingües, briefing VS y comandos `!` R4/R5 |
 | [[Hospital]] | Curación en lotes por eventos, ayudas y aceleradores opcionales |
 | [[Observador de presencia]] | Quién se conecta y cuándo — mapa horario en SQLite |
-| [[Ranking y baremo]] | Seguimiento general unificado (Score 0–100, filtros, semana ISO, CSV) + reportes `!` en chat |
+| [[Ranking y baremo]] | Seguimiento general unificado (Score 0–100, KPIs internos, columna `Alianza`, Ficha de jugador, rastreo de ex-miembros, semana ISO, CSV) + reportes `!` en chat |
 
 ## Para contribuir
 

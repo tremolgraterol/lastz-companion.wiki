@@ -31,6 +31,7 @@ python -u lastz_agent.py <comando>
 | Comando | Qué hace |
 |---------|----------|
 | `rank [dir]` | Exporta las 4 tablas del ranking (poder, matanzas, contrib. diaria, semanal) + roster a `ranking/historial/<fecha>/` — datos exactos del servidor |
+| `exloc [N] [--all]` | Consulta en vivo la alianza/ubicación actual de los ex-miembros con UID real (`get.new.user.info`, pausa suave de 1.5 s) y guarda el resultado en `former_locations` (`lastz.db`) |
 | `tech` | Asesor privado de tecnología: lee tus 21 ramas personales en memoria (`ScienceTemplateManager`) y recomienda qué priorizar hoy (miércoles badges vs resto de días) |
 | `presencia` | Informe del observador de conexiones: histograma 24h, matriz día×franja, solapamiento contigo, minutos por miembro |
 
@@ -62,7 +63,7 @@ las respuestas en bloques compactos ≤255 caracteres:
 | `!sinaporte` / `!nooutput` | Solo R4/R5 y `me` | Conectados con poco o nulo aporte medible |
 | `!bajas` / `!poder` / `!loss` | Solo R4/R5 y `me` | Pérdidas de poder (`guerra` si hubo kills vs `abandono`) |
 | `!inactivos` / `!inactive` | Solo R4/R5 y `me` | Jugadores con ≥2 días sin conectar |
-| `!jugador <nombre>` / `!player <nombre>` | Solo R4/R5 y `me` | Ficha individual (estado, score, horas, ΔPoder, ΔKills, VS, off) |
+| `!jugador <nombre>` / `!player <nombre>` | Solo R4/R5 y `me` | Ficha individual (estado, score, horas, ΔPoder, ΔKills, VS, off); si ya salió, busca en **ex-miembros** e incluye su destino actual (`→ [TAG]` / `→ Sin alianza`) |
 | `!metodo` / `!formula` / `!method` | Solo R4/R5 y `me` | Fórmula exacta del Score 0–100 y qué mide cada ranking (`top`, `vs`, `duelo`) |
 | `!comandos` / `!cmds` | Solo R4/R5 y `me` | Lista rápida de triggers disponibles |
 | `!bot <pregunta>` | Solo `me` | Fuerza consulta directa al chatbot |

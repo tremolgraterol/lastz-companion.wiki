@@ -107,7 +107,43 @@ For non-new members with a baseline and `ΔPower < 0`:
 
 ---
 
-## 6. Chat Report Commands (R4/R5 & Public Duel)
+## 6. Status Dashboard KPIs & Today's VS Duel (`v1.0.22–v1.0.24`)
+
+The **Status** tab gives you an instant personal & alliance command center:
+- **6 Alliance-Only KPI Cards (`#rank / N` + progress bar):** `VS Today`, `VS Week`, `Overall Score`, `Power`, `Kills`, and `Contribution` — ranked strictly inside your alliance (never distorted by global server leaderboards).
+- **Live Today's VS Duel:** proportional tug-of-war bar (`[TAG] X vs Rival Y`), leading/behind delta, and live Alliance Top 5 (automatically selecting the latest UTC/game-day snapshot and honoring daily VS resets).
+- **Clickable Alliance Health + Live Watch Events:** one-click status tiles (`Elite`, `Efficient`, `Active`, `No output`, `Inactive`, `-Power`) jump directly to the filtered **Reports** view, paired with a live feed of recent watch actions.
+
+---
+
+## 7. Reports Table, `Alliance` Column, Player Card & Former-Member Tracking (`v1.0.25–v1.0.28`)
+
+### 7.1 Reports Table & Always-Visible `Alliance` Column
+Columns: `# | Player | Alliance | Rank | HQ | Status | Score | Hours | Power (+Δ) | Kills (+Δ) | Contrib. | VS wk | Off`.
+- **Clickable KPI Status Bar:** 1-click pills above the table (`All`, `Elite`, `Efficient`, `Active`, `Mid`, `New`, `No output`, `Inactive`, `-Power`, `Farms`, `Former`) with live counts and active highlight.
+- **Always-visible `Alliance` column:** displays your alliance `[TAG]` for active members and the live destination (`[TAG]`, `No alliance`, `Banned`, or `—`) for former members.
+- **Sort & Search by Alliance:** click the **`Alliance`** header to group players by tag; type any player name, alliance `[TAG]`, alliance name, or post-rename nick into **Search** to filter across both active and former members automatically.
+- **CSV Export:** exports `ranking/reporte_<week>.csv` (including `alianza`, full deltas, sessions, 4-week VS, `score`, and the complementary HQ-scaled metric `score_hq`), or `ranking/ex_miembros_<week>.csv` when the **`Former`** filter is active.
+
+### 7.2 Interactive Player Detail Card & 1-Click Copy
+Available from both **Reports** and **Activity**:
+- **Double-click** or press **`Enter`** on any player (active or former) to open their **Player Detail Card**:
+  - Header with Rank, HQ, Status badge, numeric UID, and (for former members) a gold **`📍 Now in:`** banner showing current alliance, rank, HQ, power, server, and rename detection (`renamed → NewName`).
+  - 6 KPI cards (`Score`, `Hours`, `Power`, `Kills`, `Contrib.`, `VS wk`).
+  - Two side-by-side historical tables: **Metrics History** (daily Power, Kills, Contribution) and **VS Duel History** (daily Date, Theme, Score, Rank).
+- **Clipboard & Context Menu:** right-click any row (or use the Player Card footer buttons) to **Copy Name** (essential for Unicode/CJK nicks), **Copy Summary** (1-line card), or **Copy History**; pressing **`Ctrl+C`** on any selected row copies the exact player name immediately.
+
+### 7.3 Former-Member History & Live Current Location Tracking
+- **Zero data loss, zero curve distortion:** players who leave or transfer out are automatically preserved in SQLite (`db.former_members`) with their last recorded snapshot (`Rank`, `HQ`, `Power`, `Kills`, `Contrib.`, last-week `VS`, and last seen date) while remaining strictly excluded from active alliance percentiles.
+- **Gentle live location tracking (`get.new.user.info`):** for former members with a real numeric `uid`, the watch daemon refreshes **at most 1 stale UID per claim cycle (~45s)** and caches results for **12 hours** in `former_locations` (zero bursts; auto-updates the Reports table as lookups arrive). You can also run a gentle on-demand refresh via CLI:
+  ```bash
+  python -u bot/lastz_agent.py exloc [max_n] [--all]
+  ```
+- **Legacy CSV boundary:** historical records imported from old OCR/CSV files (stored with synthetic `csv:` IDs) have no numeric game UID, so they preserve their historical snapshot and display `—` in `Alliance` (all departures captured live via Frida have real numeric UIDs).
+
+---
+
+## 8. Chat Report Commands (R4/R5 & Public Duel)
 
 In the R4/R5 room, commands work both with `!` and as bare words (`report`, `top`, `method`):
 
@@ -120,8 +156,8 @@ In the R4/R5 room, commands work both with `!` and as bare words (`report`, `top
 | `!nooutput` / `!sinaporte` | R4/R5 & `me` | Connected players with little/no output |
 | `!loss` / `!bajas` | R4/R5 & `me` | Total power drop + **War** vs **Drop** breakdown |
 | `!inactive` / `!inactivos` | R4/R5 & `me` | Inactive members with days offline |
-| `!player` / `!jugador` `<name>` | R4/R5 & `me` | 1-line member card (Rank, HQ, Status, Score, Hours, Power/Δ, Kills/Δ, Contrib, VS, Off) |
+| `!player` / `!jugador` `<name>` | R4/R5 & `me` | 1-line member card (Rank, HQ, Status, Score, Hours, Power/Δ, Kills/Δ, Contrib, VS, Off). Automatically falls back to **former members** with live destination (`→ [TAG]` / `→ No alliance`) |
 | `!method` / `!metodo` / `!formula` | R4/R5 & `me` | Exact 0–100 Score formula directly from code |
 | `!cmds` / `!comandos` | R4/R5 & `me` | Quick command list |
 
-> **CSV Export note:** Exporting from the dashboard (`ranking/reporte_<week>.csv`) includes the full breakdown plus the complementary HQ-scaled metric `score_hq` (`(pts_kills + pts_vs4w + pts_vs1w + pts_contrib) × HQ`, normalized `0–100`).
+> **CSV Export note:** Exporting from the dashboard (`ranking/reporte_<week>.csv`) includes the `alianza` column and full breakdown plus the complementary HQ-scaled metric `score_hq` (`(pts_kills + pts_vs4w + pts_vs1w + pts_contrib) × HQ`, normalized `0–100`).
